@@ -91,6 +91,29 @@ public sealed class AgentViewModel : INotifyPropertyChanged, IDisposable
         }
     }
 
+    public bool IsPaused
+    {
+        get => _agentEngine.Settings.IsPaused;
+        set
+        {
+            if (_agentEngine.Settings.IsPaused != value)
+            {
+                _agentEngine.Settings.IsPaused = value;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(PauseButtonLabel));
+                _agentEngine.SaveSettings();
+
+                if (!value)
+                {
+                    _ = LoadModelsAsync();
+                    _ = BootAgent();
+                }
+            }
+        }
+    }
+
+    public string PauseButtonLabel => IsPaused ? "Paused" : "Active";
+
     public bool IsBusy
     {
         get => _isBusy;
@@ -177,7 +200,11 @@ public sealed class AgentViewModel : INotifyPropertyChanged, IDisposable
         _backchannelQueue = new AgentBackchannelQueue(_agentEngine, _commandHandler.ExecuteCommandAsync);
 
         SyncModelsFromSettings();
-        _ = LoadModelsAsync();
+        
+        if (!IsPaused)
+        {
+            _ = LoadModelsAsync();
+        }
         
         // Auto-boot agent identity and artifact into FIFO queue
         //BootAgent();
@@ -185,6 +212,7 @@ public sealed class AgentViewModel : INotifyPropertyChanged, IDisposable
 
     public async Task BootAgent()
     {
+        if (IsPaused) return;
         await _commandHandler.ExecuteCommandAsync(new BackchannelCommand { Command = "boot_identity", From = AgentName });
         await _commandHandler.ExecuteCommandAsync(new BackchannelCommand { Command = "load_current_artifact", From = AgentName });
 
@@ -297,7 +325,7 @@ public sealed class AgentViewModel : INotifyPropertyChanged, IDisposable
 
     public async Task LoadModelsAsync()
     {
-        if (_agentEngine.Service == null) return;
+        if (IsPaused || _agentEngine.Service == null) return;
 
         try
         {

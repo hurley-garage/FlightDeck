@@ -11,6 +11,7 @@ namespace Dashboard.ViewModels;
 public sealed class WorkspaceViewModel : INotifyPropertyChanged, IDisposable
 {
     private AgentViewModel? _selectedAgent;
+    private readonly WorkspaceConfig _config;
 
     public string WorkspaceTitle { get; }
     public ObservableCollection<AgentViewModel> Agents { get; } = new();
@@ -28,10 +29,39 @@ public sealed class WorkspaceViewModel : INotifyPropertyChanged, IDisposable
         }
     }
 
+    public bool IsPaused
+    {
+        get => _config.IsPaused;
+        set
+        {
+            if (_config.IsPaused != value)
+            {
+                _config.IsPaused = value;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(PauseButtonLabel));
+                PersistWorkspacePausedState();
+
+                if (!value)
+                {
+                    foreach (var agent in Agents)
+                    {
+                        if (!agent.IsPaused)
+                        {
+                            _ = agent.BootAgent();
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    public string PauseButtonLabel => IsPaused ? "Paused" : "Active";
+   
     public event PropertyChangedEventHandler? PropertyChanged;
 
     public WorkspaceViewModel(WorkspaceConfig config)
     {
+        _config = config;
         WorkspaceTitle = config.Name;
         LoadAgents(config.AgentNames);
         WireBackchannelPeers();
@@ -241,9 +271,29 @@ public sealed class WorkspaceViewModel : INotifyPropertyChanged, IDisposable
         PersistAgentNameToWorkspaceConfig(newAgentName);
 
         // Boot it immediately, same as every other agent gets booted on startup.
-        _ = vm.BootAgent();
+        if (!IsPaused && !vm.IsPaused)
+        {
+            _ = vm.BootAgent();
+        }
 
         return vm;
+    }
+
+    private void PersistWorkspacePausedState()
+    {
+        try
+        {
+            var rootDir = AgentEngine.GetRootDirectory();
+            var workspaceConfigsDir = Path.Combine(rootDir, "Dashboard", "WorkspaceConfigs").Replace('\\', '/');
+            Directory.CreateDirectory(workspaceConfigsDir);
+            var wsFilePath = Path.Combine(workspaceConfigsDir, $"{WorkspaceTitle}.json").Replace('\\', '/');
+            var outJson = JsonSerializer.Serialize(_config, new JsonSerializerOptions { WriteIndented = true });
+            File.WriteAllText(wsFilePath, outJson);
+        }
+        catch
+        {
+            // Best-effort: toggle still applies for this session
+        }
     }
 
     private void PersistAgentNameToWorkspaceConfig(string agentName)

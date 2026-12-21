@@ -30,27 +30,45 @@ public sealed class MainWindowViewModel : INotifyPropertyChanged, IDisposable
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
+    private CancellationTokenSource? _bootCts;
+
     public MainWindowViewModel()
     {
         InitializeWorkspaces();
-        // Call it right here in the constructor to automatically run all agents 
-        // across all workspaces sequentially upon startup:
-        _ = RunAllWorkspacesSequentiallyAsync();
+        // Default-paused on startup so fresh clones don't fire API calls
+        // before credentials are configured.
     }
 
     public async Task RunAllWorkspacesSequentiallyAsync()
     {
-        foreach (var workspace in Workspaces)
+        _bootCts?.Cancel();
+        _bootCts?.Dispose();
+        _bootCts = new CancellationTokenSource();
+        var token = _bootCts.Token;
+
+        try
         {
-            foreach (var agent in workspace.Agents)
+            foreach (var workspace in Workspaces.ToList())
             {
-                await agent.BootAgent();
-                while (agent.IsBusy)
+                if (token.IsCancellationRequested) break;
+                if (workspace.IsPaused) continue;
+
+                foreach (var agent in workspace.Agents.ToList())
                 {
-                    await Task.Delay(100);
+                    if (token.IsCancellationRequested) break;
+                    if (agent.IsPaused) continue;
+
+                    await agent.BootAgent();
+                    while (agent.IsBusy && !token.IsCancellationRequested)
+                    {
+                        await Task.Delay(100, token);
+                    }
                 }
-                //await Task.Delay(20000);
             }
+        }
+        catch (OperationCanceledException)
+        {
+            // Clean shutdown
         }
     }
 
@@ -344,10 +362,15 @@ public sealed class MainWindowViewModel : INotifyPropertyChanged, IDisposable
 
     public void Dispose()
     {
+        _bootCts?.Cancel();
+        _bootCts?.Dispose();
+        _bootCts = null;
+
         foreach (var ws in Workspaces)
         {
             ws.Dispose();
         }
         Workspaces.Clear();
     }
+
 }

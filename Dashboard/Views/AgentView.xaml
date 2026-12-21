@@ -12,6 +12,42 @@
     <UserControl.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis"/>
 
+        <Style x:Key="PauseToggleStyle" TargetType="ToggleButton">
+            <Setter Property="Height" Value="28"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#34D399"/>
+            <Setter Property="Background" Value="#064E3B"/>
+            <Setter Property="BorderBrush" Value="#10B981"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border x:Name="Bd"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="4"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#451A03"/>
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#F59E0B"/>
+                                <Setter Property="Foreground" Value="#FCD34D"/>
+                            </Trigger>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Opacity" Value="0.88"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
         <Style x:Key="BubbleContainerStyle" TargetType="Border">
             <Setter Property="CornerRadius" Value="10"/>
             <Setter Property="Padding" Value="14,10"/>
@@ -201,6 +237,12 @@
                     <TextBlock Text="Model:" Foreground="{StaticResource TextMuted}" VerticalAlignment="Center" Margin="0,0,6,0" FontSize="12"/>
                     <ComboBox ItemsSource="{Binding AvailableModels}" SelectedItem="{Binding SelectedModel, Mode=TwoWay}"
                               Width="180" Height="28" Style="{StaticResource DarkComboBoxStyle}" ItemContainerStyle="{StaticResource DarkComboBoxItemStyle}"/>
+
+                    <ToggleButton Content="{Binding PauseButtonLabel}"
+                                  IsChecked="{Binding IsPaused, Mode=TwoWay}"
+                                  Style="{StaticResource PauseToggleStyle}"
+                                  Margin="6,0,0,0"
+                                  ToolTip="Pause or resume this agent (saved to agent config)"/>
                     
                     <Button Content="Clear" Width="54" Height="28" Margin="6,0,0,0" Background="{StaticResource SurfaceDark}" Foreground="{StaticResource TextMuted}" BorderBrush="{StaticResource BorderDark}" Cursor="Hand" Click="OnClearClick"/>
                     
