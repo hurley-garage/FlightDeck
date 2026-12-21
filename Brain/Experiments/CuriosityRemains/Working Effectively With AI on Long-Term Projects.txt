@@ -1,0 +1,205 @@
+# Working Effectively With AI on Long-Term Projects
+
+## The Mindset Shift
+
+AI is not just a better search engine.
+
+Search asks:
+
+> "What information do I need right now?"
+
+Long-term AI collaboration asks:
+
+> "How do we build, learn, improve, and make decisions over time?"
+
+The biggest mistake is treating AI as a question-and-answer tool when the work requires continuity, judgment, and shared understanding.
+
+AI becomes more valuable when it is part of an ongoing process of learning, building, observing, and improving.
+
+---
+
+# 1. The Problem: Stateless Conversations
+
+Most AI sessions begin with limited understanding of the larger journey.
+
+A new session may not know:
+
+* why the work exists
+* what decisions were already made
+* what constraints matter
+* what previous learning should be preserved
+* what direction the work is moving
+
+Do not assume the AI remembers the path that led to the current moment.
+
+Effective collaboration requires intentionally maintaining context, just as a human team maintains shared understanding.
+
+---
+
+# 2. Build Context Before Building Solutions
+
+Strong AI collaboration begins with understanding, not execution.
+
+Before asking AI to create, improve, or decide, establish the foundation:
+
+## Philosophy — Why are we doing this?
+
+The purpose, principles, and human problem behind the work.
+
+This prevents the process from becoming a collection of disconnected tasks.
+
+## Current Understanding — What do we know?
+
+The important discoveries, decisions, constraints, and lessons that shape the work.
+
+This prevents repeated exploration and loss of progress.
+
+## Immediate Context — What are we working on now?
+
+The current conversation, problem, files, ideas, and questions being explored.
+
+This allows productive work without losing connection to the larger purpose.
+
+## Maintaining Context
+
+Long-term collaboration works best when context is maintained through clear project documents.
+
+The foundation should include:
+
+- project philosophy and principles
+- current project status
+- supporting documentation when needed
+- important decisions and lessons learned
+
+The goal is not to preserve every conversation.
+
+The goal is to preserve the understanding needed to continue meaningful work.
+
+---
+
+# 3. Expect Discovery, Not Just Execution
+
+The most valuable outcomes may not exist at the beginning.
+
+Projects evolve.
+
+As humans build, test, and discuss ideas, new connections appear. Good AI collaboration is not only about producing outputs; it is about helping discover possibilities that were not obvious at the start.
+
+The process becomes:
+
+**Learn → Build → Observe → Improve → Share**
+
+The goal is not simply faster production.
+
+The goal is better understanding and better decisions.
+
+---
+
+# 4. Watch for These Problems
+
+## AI can appear confident while missing context.
+
+AI can produce useful answers while operating from incomplete understanding.
+
+Before making important decisions, verify that the AI understands the situation, constraints, and intent.
+
+---
+
+## More information is not always more context.
+
+A large amount of unstructured information can create confusion.
+
+Useful context is organized, relevant, and connected to purpose.
+
+---
+
+## Protect the original intent.
+
+AI can improve ideas, designs, and writing.
+
+It should not unintentionally replace the project's purpose with a generic version of itself.
+
+---
+
+## Do not allow uncertainty to become assumptions.
+
+When context becomes unclear, stop and re-anchor against the shared understanding of the work.
+
+Return to:
+
+- project philosophy
+- current status
+- relevant supporting documents
+
+Do not fill missing information with guesses.
+
+---
+
+# 5. Treat AI as a Collaborator, Not an Authority
+
+AI can help explore options, organize knowledge, identify patterns, and improve thinking.
+
+Human responsibility remains essential.
+
+The human provides:
+
+* purpose
+* values
+* priorities
+* judgment
+* final decisions
+
+AI is a tool for improving the process of thinking, not replacing responsibility.
+
+---
+
+# 6. The Goal
+
+The best AI collaboration does not create systems that simply produce answers.
+
+It creates systems and workflows that improve human understanding.
+
+The technology is the environment.
+
+The learning process is the goal.
+
+---
+
+# 7. End of Session Context Transfer
+
+Long-term collaboration requires preserving the understanding needed for the next session.
+
+At the end of a working session:
+
+1. Review what changed.
+2. Capture important decisions and current state.
+3. Update the Session Handoff document.
+4. Replace the previous handoff rather than appending history.
+
+The goal is not to record the entire conversation.
+
+The goal is to transfer enough context so the next session can continue effectively.
+
+---
+
+# Session Context Transfer
+
+Long-term sessions use a separate active handoff document.
+
+Startup uses:
+
+- Project Compass
+- Current Project Status
+- Relevant file structure
+- Session Handoff
+
+The Session Handoff document contains only the current context needed to continue work.
+
+At the end of a session:
+
+1. Review completed work and decisions.
+2. Update the active Session Handoff document.
+3. Replace previous handoff content.
+4. Leave the project ready for the next startup.
+
+The Session Handoff Template is maintained separately and refined over time based on actual usage.

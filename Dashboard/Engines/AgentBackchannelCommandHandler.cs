@@ -11,6 +11,16 @@ namespace Dashboard.Engines;
 
 public sealed class AgentBackchannelCommandHandler
 {
+    // The fixed, distinctive first line of the boot-identity handshake prompt sent below - shared
+    // with AgentViewModel so it can recognize "the message I'm about to send is the boot ack
+    // prompt" and tell AgentResponseProtocolHandler to suppress the "forgot the marker" recovery
+    // nudge for that one reply. Confirmed 2026-09-12: that nudge's length-based heuristic
+    // (no marker + >500 chars) false-fired on Spock's boot ack simply because it verbosely echoed
+    // back all five ingested identity variables, which then triggered a second, cascading failure
+    // (see AgentResponseProtocolHandler's [COMMAND]-schema check). Matching on this exact,
+    // self-authored prompt text is a structural signal, not a guess at LLM reply content.
+    public const string BootIdentityPromptMarker = "NEW SESSION — HARD RESET — NO MEMORY";
+
     private readonly AgentEngine _agentEngine;
     private readonly Func<string> _getAgentName;
     private readonly Func<string?> _getActiveDirectory;
@@ -72,7 +82,7 @@ public sealed class AgentBackchannelCommandHandler
         // 2. Local execution (runs locally if routeto resolved to self or was unspecified)
         var rootDir = AgentEngine.GetRootDirectory();
 
-        await LogAsync("LOCAL_EXEC", $"Executing [{cmd.Command}] on {agentName}");
+        await LogAsync("LOCAL_EXEC", $"Executing [{cmd.Command}] on {agentName}: {cmd.ToString()}");
 
         switch (cmd.Command.ToLowerInvariant())
         {
@@ -179,7 +189,7 @@ public sealed class AgentBackchannelCommandHandler
                             if (string.IsNullOrWhiteSpace(followUpCmd.CorrelationId))
                                 followUpCmd.CorrelationId = Guid.NewGuid().ToString("N");
 
-                            await LogAsync("FOLLOWUP_EXEC", $"Reply also carried [COMMAND] after its [APPEND_TO] - executing [{followUpCmd.Command}] directly instead of nudging.");
+                            await LogAsync("FOLLOWUP_EXEC", $"Reply also carried [COMMAND] after its [APPEND_TO] - executing [{followUpCmd.Command}] directly instead of nudging: followUpCmd.Command.ToString().");
                             await ExecuteCommandAsync(followUpCmd);
                             return;
                         }
@@ -408,7 +418,7 @@ public sealed class AgentBackchannelCommandHandler
                 if (string.IsNullOrWhiteSpace(sheetCmd.From))
                     sheetCmd.From = agentName;
 
-                await LogAsync("JOB_EXEC", $"Completed [{currentTag}] on {agentName}. Executing return action.");
+                await LogAsync("JOB_EXEC", $"Completed [{currentTag}] on {agentName}. Executing return action.: {sheetCmd.ToString()}");
                 await ExecuteCommandAsync(sheetCmd);
                 return;
             }
@@ -468,6 +478,10 @@ public sealed class AgentBackchannelCommandHandler
     {
         var agent = _agentEngine.Settings.Agent;
         var identityPrompt =
+            $"{BootIdentityPromptMarker}\n" +
+            $"Treat this as a completely fresh session. Do not use previous conversation context or saved memory.\n" +
+            $"Only use information provided from this point forward.\n" +
+            $"Variables for you to ingest:\n" +
             $"ActiveRole: \"{agent?.Designation ?? _getAgentName()}\"\n" +
             $"Focus: \"{agent?.Focus ?? "General"}\"\n" +
             $"RootDir: \"{AgentEngine.GetRootDirectory()}\"\n" +

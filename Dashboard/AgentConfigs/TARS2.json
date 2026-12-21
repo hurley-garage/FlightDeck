@@ -6,11 +6,10 @@
     "CurrentArtifact": "",
     "ActiveDirectory": "Brain/Experiments/EXP_CuriosityRemains_Book/EXP_CuriosityRemains_Book_STEP_1_Review"
   },
-  "ServiceProvider": "Gemini",
+  "ActiveAIServiceProvider": "VertexAi",
   "ActiveStorageProvider": "Local",
-  "ActiveProvider": "VertexAi",
   "VertexAi": {
-    "ProjectId": "",
+    "ProjectId": "AQAAANCMnd8BFdERjHoAwE/Cl\u002BsBAAAAoR5P6nIhsUqiGhSuKXnZJgAAAAACAAAAAAAQZgAAAAEAACAAAADFe07bzzaaoPsf7aeUSl7If7l\u002B0hk/zaLf1fPvshlRqQAAAAAOgAAAAAIAACAAAAD5HyQ9\u002BXlSmIVexx\u002BEi1h392Z3hLyj\u002BxQanDUrxYnbHiAAAABCp1FOH8hxyRZFajnBNyC5U7nSu7CwxwgJSRd7NYHMeEAAAADM\u002BDii0/TwYo9RecsxHTPAhdoJkfMbJhUgzzn0W1C46vvO\u002B/otwCDlLyeLNM57Lv8z8mXV9CvlViMwtzzEphw6",
     "Location": "us-central1",
     "SelectedModel": "gemini-2.5-flash",
     "Models": [
@@ -22,15 +21,14 @@
       "gemini-1.5-pro"
     ]
   },
-  "Enterprise": {
-    "Endpoint": "",
+  "EnterpriseAi": {
+    "Endpoint": "https://aiplatform.googleapis.com/v1",
     "ApiKey": "",
     "SelectedModel": "gemini-2.5-pro",
     "Models": [
       "gemini-2.5-pro",
       "gemini-2.5-flash",
-      "gemini-2.0-flash",
-      "gemini-1.5-pro"
+      "gemini-2.0-flash"
     ]
   },
   "AiStudio": {
@@ -47,7 +45,7 @@
     ]
   },
   "ChatGPT": {
-    "ApiKey": "",
+    "ApiKey": "AQAAANCMnd8BFdERjHoAwE/Cl\u002BsBAAAAoR5P6nIhsUqiGhSuKXnZJgAAAAACAAAAAAAQZgAAAAEAACAAAABJX/s7dOlwKqCQlrucEeyNTfbv9GMAJwNQJW8u8AxyzgAAAAAOgAAAAAIAACAAAAAVEayHk8j9R1Ix7JvvD1WCsJ69B6JlCj/kAfcvH9Ee2LAAAACzTbCrYIPO3crjFsrqRx\u002B9n/aQGeBspReviQ/j10ROVffQmFoIl\u002BjqWXD5bJyDaubPSKWqJb9cutLl38GebmZV2KsxY6ZyseBiSA2SevHMi42km5Fq5TBayChD4wSSI6FwIGtW0SPUOsrVuGvuYcrCIGhJ61M061A8DNBM9xe6IFUtTUJjVOXYCgFdB9tfff002zRYw/xiHKCw1BM7v\u002Bhmqz5nyQdhACkG3X75I37C90AAAADploKXlprFcO62Dac2pJNS8g8gt\u002BD\u002BSbNKDVc8l6VBYeLN5gYEbIXggBBWk5yimIEr9antG3VyQ7uRXtRGtc/j",
     "SelectedModel": "gpt-5.6-luna",
     "Models": [
       "gpt-5.6-luna",

@@ -1,0 +1,38 @@
+Session Handoff — Human-AI Collaboration Discoveries
+
+Key Insight:
+Human + AI is not just a person using a tool. It is a new operating unit.
+
+The multiplier comes from:
+Human judgment × AI leverage × Context × Learning cycles
+
+Important Principle:
+The system should reduce complexity, not become another project.
+
+Framework Boundary:
+The AI collaboration framework is a practice/guiding philosophy, not a project to manage.
+
+Book Principle:
+Use Predict the Model Game lightly as a future reader-experience consideration.
+
+Purpose:
+Not quizzes or tests.
+Create moments where readers participate in discovering ideas.
+
+Collaboration Reminder:
+Capture insights that improve future work, but do not turn every insight into a new initiative.
+
+Current Focus:
+Continue developing the larger work while protecting bandwidth and avoiding unnecessary structure.
+
+
+
+Next steps
+1. Identify the existing files where this collaboration behavior already belongs (probably Project Compass, Book workflow/process files, and AI collaboration notes), then integrate the useful principles into those documents without creating a new framework.
+
+2. Define the normal chapter-working startup behavior: when a chapter is provided, the AI should orient from the existing project context, evaluate the chapter against the book goals, recommend improvements, and collaborate as an editor while preserving the author’s voice.
+
+3. Capture only the durable operating principles that need to survive between sessions, so the next startup works from the project files themselves rather than needing a special handoff message.
+
+The end state would be:
+Startup files establish the context. A chapter arrives. The collaboration pattern happens naturally. No extra “AI operating manual” project is required.

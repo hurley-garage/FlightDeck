@@ -9,7 +9,7 @@
   "ActiveAIServiceProvider": "VertexAi",
   "ActiveStorageProvider": "Local",
   "VertexAi": {
-    "ProjectId": "",
+    "ProjectId": "AQAAANCMnd8BFdERjHoAwE/Cl\u002BsBAAAAoR5P6nIhsUqiGhSuKXnZJgAAAAACAAAAAAAQZgAAAAEAACAAAABDgSL64evXYYIvRqEQUglkNa6nhRPGrmB3iLU4oxq81gAAAAAOgAAAAAIAACAAAACCpcjU57LoamOPDPGmwzZs\u002BuaJnW\u002BA01NAEvWGT\u002B8jAyAAAADJ4SgHyolco5bfd7BgWcXrDa9/PAs6paFg0dwHEuLTIUAAAAD6f0ZmxspcBZTZhMX9N7xfN4QB21k1hrlkEmBkYwJpbltTfny6NEMwa9CSPs0j4d4cXqH4TYMEPC9wkx9SwopP",
     "Location": "us-central1",
     "SelectedModel": "gemini-2.5-flash",
     "Models": [
@@ -45,7 +45,7 @@
     ]
   },
   "ChatGPT": {
-    "ApiKey": "",
+    "ApiKey": "AQAAANCMnd8BFdERjHoAwE/Cl\u002BsBAAAAoR5P6nIhsUqiGhSuKXnZJgAAAAACAAAAAAAQZgAAAAEAACAAAADDs\u002BYYgNX4bOdmG0Lt5vXW4MjP/JLfaMFH/OcBqcLxAAAAAAAOgAAAAAIAACAAAAAZbOylT7sMjMomuJxSNfmZyiiJtwv9g/xZ3ewal29r0LAAAACUNZI5V5/rJCUBRh/dXGYlisVOxbHZHOwkeO1GNz27OQ3WcbJlyuKoP3kxiyDriQffhqeTvjz3quG18H8YmkogxsQ1\u002BgWQKiyHzhMNjGHhuJoREPGjbVFWKde1ADDuuKhS\u002BjCHNPJ\u002BKED1FuY9JySZ\u002BUuEtR7/ijVKSa31lCiIxgIZwWNneiQc9RFaWJmL1mogck3mRXwaFdb7CxLg3fTKjyAfcW5gDuKu5QSmWXhMc0AAAAArCjvx0BckHPGSASo3BlUsLL4ZnAG/Lb7aFs0NDe1vA/\u002BPFFZoTYC35d5cR108avr105IPdknJ41FgXYH2i/0b",
     "SelectedModel": "gpt-5.6-luna",
     "Models": [
       "gpt-5.6-luna",

@@ -1,0 +1,149 @@
+ES is a force multiplier for physical experimentation
+Simulation is not replacing reality; it reduces the cost of exploring reality
+Small experiments are valuable because they teach the process and provide the foundation for exploring more complex ideas and future possibilities.
+The mirror/sail example represents the complete experiment loop
+
+The goal of simulation is not to replace physical experiments. The goal is to make physical experiments smarter, fewer, and more valuable.
+
+PROJECT STATUS
+Energy Management Simulator
+
+CURRENT GOAL
+
+Prepare the working simulator for a novice-user sail demonstration.
+
+Current demo concept:
+- Laser provides energy.
+- Sail/mirror changes reflected beam direction.
+- Target receives energy.
+- Optimization finds the best sail angle.
+
+IMPORTANT DESIGN RULES
+
+Experiment execution:
+- Configuration changes do NOT run physics.
+- Visualization displays current state but does not secretly trigger experiments.
+- Run Experiment executes one real experiment.
+- History records actual user-triggered experiment runs.
+
+History:
+- Manual experiments → normal history.
+- Optimization trials → separate optimization history (future addition).
+- Final optimized result → normal history entry.
+
+Responsibilities:
+- Controls change experiment setup.
+- Run Experiment executes physics.
+- Optimizer decides which setups to test.
+- Visualization reports state only.
+
+CURRENT WORKING STATE
+
+Architecture:
+- LightSource controls incoming light behavior.
+- Mirror controls reflection behavior.
+- Target receives reflected energy.
+- Experiment coordinates simulation runs.
+- ReflectionInteraction calculates reflected beam.
+- Measurement evaluates energy received.
+- Optimizer scans mirror angles.
+- Visualization displays the experiment.
+
+Confirmed working:
+- Mirror starts at 0 degrees.
+- Reset Mirror returns mirror to 0 degrees.
+- Light Angle affects incoming/orange beam.
+- Mirror Angle affects reflected/red beam.
+- Mirror Step controls optimization scan increments.
+- Optimization moves visually through tested angles and ends at best angle.
+- Visualization updates correctly.
+- Startup does not create fake experiment history entries.
+
+CURRENT KNOWN STATE
+
+Working:
+- Core simulator runs.
+- UI controls work.
+- Optimization works.
+- History works for real runs.
+- Startup visualization works.
+
+Recent fixes:
+- Removed automatic startup experiment execution.
+- Initial reflected beam state is displayed without creating history.
+- Separated configuration state from experiment execution.
+
+KNOWN DESIGN QUESTIONS
+
+Future:
+- UI labels currently mix implementation terms and demo terms:
+  Mirror vs Sail.
+- Need better naming/display layer eventually.
+- Need novice-user explanations for controls.
+- Need optimization results presentation.
+
+DO NOT:
+- Do not move mirror settings into LightSource.
+- Do not reintroduce light.frequency for scan behavior.
+- Do not add refactors unless required by a current problem.
+- Do not trigger physics from visualization drawing.
+
+NEXT PHASE
+
+Demo usability pass:
+1. Walk through application as a new user.
+2. Identify confusing labels/actions.
+3. Make small targeted UI improvements.
+4. Keep physics architecture stable.
+
+WORKFLOW AGREEMENT
+
+Code changes:
+- One file at a time.
+- User provides file.
+- Assistant returns complete modified file.
+- Avoid manual patch instructions.
+- Avoid unrelated cleanup/refactoring.
+
+=============================================
+
+The next thing I would capture as a design rule:
+
+✅ Manual experiments → normal history
+✅ Optimization trials → separate optimization history
+✅ Final optimized result → normal history entry
+
+Setup/configuration changes the experiment state.
+Run Experiment executes one real experiment.
+History records actual runs.
+Optimization performs controlled repeated runs.
+Visualization reports state without secretly triggering physics.
+
+Controls change the experiment setup.
+Run executes physics.
+Optimizer decides what setups to test.
+
+CURRENT WORKING STATE
+
+Architecture:
+- LightSource controls incoming light behavior.
+- Mirror controls reflection behavior.
+- Experiment handles running the simulation.
+- Optimizer scans mirror angles.
+
+Confirmed working:
+- Mirror starts at 0 degrees.
+- Reset Mirror returns to 0 degrees.
+- Light Angle affects incoming/orange beam.
+- Mirror Angle affects reflected/red beam.
+- Mirror Step controls optimization scan increments.
+- Visualization updates correctly.
+
+Avoid:
+- Do not move mirror settings back into LightSource.
+- Do not reintroduce light.frequency for scan behavior.
+
+Potential next small upgrades:
+- Rename UI labels for clarity.
+- Add small status indicators.
+- Add simple save/load configuration.

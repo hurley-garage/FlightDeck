@@ -1,0 +1,219 @@
+# TruthEngine — Recommended Project Organization
+
+**Purpose:** Organize the project so that active development focuses on a small set of living documents while preserving the complete history of the company's evolution.
+
+---
+
+# Guiding Philosophy
+
+Not every document should remain active forever.
+
+As TruthEngine evolves, documents naturally fall into one of three categories:
+
+1. Living Documents (actively maintained)
+2. Foundational Documents (rarely change)
+3. Historical Archive (kept for reference)
+
+The goal is to maintain a single source of truth while preserving the project's history.
+
+---
+
+# Recommended Directory Structure
+
+```text
+TruthEngine/
+
+00-company/
+    founder-vision.md
+    founder-philosophy.md
+    projectstatus.md
+
+01-product/
+    product-philosophy.md
+    product-spec.md
+    truthengine_mockup_v01.html
+
+02-architecture/
+    architecture-principles.md
+    implementation-thoughts.md
+    core-concepts.md
+    technology-architecture.md
+
+03-business/
+    business-plan.md
+    market-research.md
+    competitive-analysis.md
+    investor-readiness-checklist.md
+    pitch-deck.md
+
+04-planning/
+    roadmap.md
+    decision-log.md
+    ideas.md
+    future-research.md
+
+05-prototypes/
+    truthengine_mockup_v01.html
+    prototype-design.md
+    experiments/
+
+archive/
+    (older MVP documents)
+    (older project status files)
+    (prototype history)
+    (early planning documents)
+```
+
+---
+
+# Living Documents
+
+These become the primary source of truth and should be updated regularly.
+
+* projectstatus.md
+* implementation-thoughts.md
+* architecture-principles.md
+* core-concepts.md
+* product-spec.md
+* technology-architecture.md
+* roadmap.md
+* business-plan.md
+* market-research.md
+* competitive-analysis.md
+
+---
+
+# Foundational Documents
+
+These define the company and should change only occasionally.
+
+* founder-vision.md
+* founder-philosophy.md
+* product-philosophy.md
+* investor-readiness-checklist.md
+* pitch-deck.md
+
+These answer *why* TruthEngine exists rather than *what* is changing this week.
+
+---
+
+# Historical Archive
+
+Do not delete early work.
+
+Instead, move completed or superseded documents into an archive.
+
+Examples:
+
+* truthengine-mvp-v0.1.md
+* truthengine-evidence-report-v0.1.md
+* older project status files
+* early prototype documents
+* brainstorming sessions
+* retired roadmaps
+
+History often becomes valuable later.
+
+---
+
+# Recommended New Documents
+
+## product-philosophy.md
+
+Explains the product's guiding beliefs.
+
+Examples:
+
+* Why investigations instead of conversations
+* Why evidence before conclusions
+* Why uncertainty is emphasized
+* Why users remain the decision-makers
+
+This document should answer:
+
+**"Why does TruthEngine work this way?"**
+
+---
+
+## decision-log.md
+
+Record major decisions as the project evolves.
+
+Example:
+
+Date
+
+Decision
+
+Reason
+
+Alternatives Considered
+
+Why the final decision was made
+
+This preserves the reasoning behind important architectural and product choices.
+
+---
+
+## future-research.md
+
+A home for ideas that are intentionally **not** part of the MVP.
+
+Examples:
+
+* Reasoning Operating System
+* Knowledge Graph
+* Evidence Network
+* Personal Memory
+* Multi-agent reasoning
+* Bayesian updating
+* Prediction markets
+* Future AI capabilities
+
+This keeps long-term thinking from distracting MVP execution.
+
+---
+
+# Core Working Documents
+
+If there is uncertainty about where an idea belongs, check these documents first.
+
+1. projectstatus.md
+
+   * Where the company is today.
+
+2. architecture-principles.md
+
+   * Rules that should rarely change.
+
+3. core-concepts.md
+
+   * Shared vocabulary and definitions.
+
+4. implementation-thoughts.md
+
+   * Current technical direction and architectural ideas.
+
+5. product-spec.md
+
+   * What is being built.
+
+6. technology-architecture.md
+
+   * How it is being built.
+
+7. roadmap.md
+
+   * What comes next.
+
+These seven documents should become the primary reference set for future development.
+
+---
+
+# Long-Term Goal
+
+As TruthEngine grows, new ideas should usually extend an existing living document rather than create a new one.
+
+A smaller set of well-maintained documents is easier to navigate, easier to keep consistent, and provides a clearer picture of the company's direction.
+
+The project history remains preserved in the archive, while the living documents always represent the current vision of TruthEngine.

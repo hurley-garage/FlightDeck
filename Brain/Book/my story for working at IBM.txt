@@ -1,0 +1,40 @@
+## Starting at IBM — 1989
+
+I started at IBM straight out of college in 1989. Looking back, it was one of those moments where everything seemed to be happening at once. We had just gotten married, moved to Boca Raton, Florida, and I was starting not just my first job, but what I hoped would become my career. Life was moving fast.
+
+My first day at IBM was exciting, but the actual experience was mostly administrative. There was paperwork everywhere — proving my college degree, providing transcripts, filling out insurance forms, and handling all the things that come with becoming a new employee at a large company. It was a little anticlimactic. I had imagined walking in and immediately doing something technical and meaningful, but instead, the first step was getting processed into the system.
+
+Once the paperwork was behind me, I started meeting the people and trying to understand why IBM had hired me. I knew I was coming in as a C developer working on OS/2. I knew the general product area because that was part of what they had described during the interview process, but I did not yet understand my specific role.
+
+There were consultants already working in the area, and I remember one of my early introductions involving them trying to show me the complexity of what I was stepping into. They pulled out a logic analyzer. For anyone who has not seen one, this was not a software debugging tool like we think of today. It was a specialized piece of hardware connected to a computer. You would remove the CPU or co-processor card from the system, replace it with this debugging hardware, and use it to inspect what was happening at a much lower level.
+
+I remember looking at it and thinking: this is pretty cool technology. It did not intimidate me. If I needed to learn how to use it, I would. But at that moment, I also knew I probably did not need to start there. I wanted to understand the system first, then go deeper where it mattered.
+
+It did not take long before I understood why IBM had actually brought me in.
+
+The consultants had been building and supporting a set of products called LDIP and CPP, and I was brought in to take ownership of those components and continue their development. This was part of a much larger system and application-enablement stack.
+
+The LDIP — Logical Device Interface Processor — was the layer that translated higher-level system requests from DDMS (Device Data Management System) into device-specific operations. The system needed common commands such as start, stop, upload, download, read data point, and write data point, but every industrial device had its own communication protocol and command structure. The LDIP provided the abstraction between those two worlds.
+
+The CPP — Communications Processor Program — handled the communications layer between the system and the physical devices.
+
+The architecture was spread across several IBM technologies. The LDIPs ran on the IBM ARTIC/2 co-processor card using the RICES operating system. DDMS lived inside the DAE (Distributed Application Environment) stack, while CS/2 (Communications System/2) provided the system-enablement layer that tied these technologies and architectures together. DDMS lived within CS/2.
+
+My first responsibilities were to maintain the existing LDIP/CPP pairs. There were four major ones:
+
+* Modicon
+* General Electric
+* Texas Instruments
+* Allen-Bradley
+
+These already existed, but they needed improvements. There were bugs to fix, missing functionality to add, and reliability issues to address, especially around error handling.
+
+At the same time, I was given a much bigger challenge: design and build the first LDIT/CPP pair for generalized asynchronous devices.
+
+The LDIT was essentially the PC-based version of the LDIP concept. Instead of running on the ARTIC/2 co-processor card, it would run directly on the PC and support more general-purpose devices. The idea was to use an extension card supporting RS-232 or RS-422 communications and create a flexible way to configure the system for different devices.
+
+This is where one of my first ideas around metadata began to emerge.
+
+The challenge was that every new device could potentially require custom programming. I wanted a way to describe the device characteristics and communication requirements without writing new code every time. The solution was a simple device definition that could provide the LDIT and CPP with the information they needed to operate correctly within the stack.
+
+That was my first real assignment at IBM in a nutshell. I walked in as a new college graduate expecting to learn what the job was going to be, and quickly found myself responsible for understanding a complex architecture, taking over existing technology, fixing real customer-facing problems, and beginning to design new approaches that would influence how I thought about software systems for years to come.

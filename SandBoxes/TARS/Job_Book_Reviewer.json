@@ -1,0 +1,19 @@
+{
+  "protocol": "vertex-agent-backchannel-v1",
+  "workflow": "BookReview",
+  "role": "Book Reviewer",
+  "state_machine": {
+    "INIT": [
+      {
+        "command": "chat_request",
+        "payload": {
+          "message": "You are the Book Reviewer for this workflow. Attached: your protocol instructions (Lesson_Book_Review.md) and the chapter manifest for this book (_Chapter_Manifest.md). Follow the protocol exactly - one action per turn. Start by requesting the first chapter listed in the manifest.",
+          "attachments": [
+            { "path": "Lesson/Lesson_Book_Review.md" },
+            { "path": "Brain/Book/03_Chapters/_Chapter_Manifest.md" }
+          ]
+        }
+      }
+    ]
+  }
+}

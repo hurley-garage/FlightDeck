@@ -1,0 +1,63 @@
+# Active Task — TruthEngine Prototype Refinement
+
+**Status:** Active
+
+**Execution Owner:** Project Task
+
+---
+
+## Task
+
+Make one or two small, useful changes to the existing TruthEngine prototype.
+
+The purpose is to establish a simple, concrete project execution task that can be driven through the Active Task process without requiring a large architectural effort.
+
+---
+
+## Scope
+
+* Work only on the existing TruthEngine prototype.
+* Keep changes small and understandable.
+* Prefer useful visible or interactive improvements.
+* Do not redesign the TruthEngine architecture.
+* Do not expand the task into unrelated project work.
+
+---
+
+## Current Step
+
+**Step 1 — Select and Implement a Small Prototype Improvement**
+
+**Status:** Active
+
+**Current Action:**
+
+Inspect the current TruthEngine prototype and implement the smallest useful prototype change identified from the existing artifact.
+
+After the first change, evaluate whether a second small change is warranted within this task's scope.
+
+---
+
+## Completion Condition
+
+The task is complete when:
+
+1. At least one useful prototype change has been implemented.
+2. The change has been reviewed through actual prototype behavior.
+3. Any second change remains within the task's small-scope boundary.
+4. The resulting prototype state is ready to continue from or hand off.
+
+---
+
+## Constraints
+
+Do not:
+
+* redesign TruthEngine;
+* create unnecessary architecture;
+* modify Project Compass;
+* modify TARS behavior;
+* activate or modify the suspended MVP;
+* expand the task merely because additional improvements are noticed.
+
+Potential additional improvements may be identified as future work rather than silently added to this task.

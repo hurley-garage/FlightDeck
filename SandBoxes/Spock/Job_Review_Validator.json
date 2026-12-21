@@ -1,0 +1,20 @@
+{
+  "protocol": "vertex-agent-backchannel-v1",
+  "workflow": "BookReview",
+  "role": "Review Validator",
+  "state_machine": {
+    "INIT": [
+      {
+        "command": "chat_request",
+        "payload": {
+          "message": "You are the Review Validator for this workflow. Attached: your protocol instructions (Lesson_Book_Review.md), the Book Reviewer's review, and the Book Reviewer's observations. Follow the protocol exactly - one action per turn.",
+          "attachments": [
+            { "path": "Lesson/Lesson_Book_Review.md" },
+            { "path": "Brain/Experiments/EXP_CuriosityRemains_Book/EXP_CuriosityRemains_Book_STEP_1_Review/TARS_BookReviewer_Review.md" },
+            { "path": "Brain/Experiments/EXP_CuriosityRemains_Book/EXP_CuriosityRemains_Book_STEP_1_Review/TARS_BookReviewer_Observation.md" }
+          ]
+        }
+      }
+    ]
+  }
+}

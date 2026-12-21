@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>TruthEngine Prototype</title>
+
+<style>
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background:#f5f7fa;
+    margin:0;
+    color:#1f2937;
+}
+
+.header {
+    background:#0b1f3a;
+    color:white;
+    padding:25px;
+    text-align:center;
+}
+
+.header h1 {
+    margin:0;
+    font-size:32px;
+}
+
+.header p {
+    margin-top:8px;
+    color:#d1d5db;
+}
+
+.container {
+    max-width:900px;
+    margin:30px auto;
+    padding:20px;
+}
+
+.question-box {
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 3px 10px rgba(0,0,0,.08);
+}
+
+input {
+    width:80%;
+    padding:15px;
+    font-size:16px;
+    border:1px solid #ccc;
+    border-radius:8px;
+}
+
+button {
+    padding:15px 25px;
+    background:#2563eb;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+button:hover {
+    background:#1d4ed8;
+}
+
+.report {
+    margin-top:25px;
+}
+
+.card {
+    background:white;
+    margin-bottom:18px;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 3px 10px rgba(0,0,0,.06);
+}
+
+.card h2 {
+    color:#0b1f3a;
+}
+
+.confidence {
+    font-size:22px;
+    font-weight:bold;
+    color:#15803d;
+}
+
+.bar {
+    height:15px;
+    background:#e5e7eb;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.fill {
+    width:75%;
+    height:100%;
+    background:#22c55e;
+}
+
+.warning {
+    color:#b45309;
+}
+
+.decision {
+    background:#eef6ff;
+    border-left:5px solid #2563eb;
+}
+
+.footer {
+    text-align:center;
+    padding:30px;
+    color:#6b7280;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="header">
+
+<h1>TRUTHENGINE</h1>
+
+<p>
+Evidence analysis for better human decisions
+</p>
+
+</div>
+
+
+
+<div class="container">
+
+
+<div class="question-box">
+
+<h2>Ask a question</h2>
+
+<input value="Does coffee increase cancer risk?">
+
+<button>Analyze</button>
+
+</div>
+
+
+
+<div class="report">
+
+
+<div class="card">
+
+<h2>Claim Analyzed</h2>
+
+<p>
+"Coffee may increase cancer risk."
+</p>
+
+</div>
+
+
+
+<div class="card">
+
+<h2>Evidence Confidence</h2>
+
+<div class="confidence">
+Moderate - High
+</div>
+
+<br>
+
+<div class="bar">
+<div class="fill"></div>
+</div>
+
+<p>
+Why:
+Large amounts of research exist. Results are generally consistent,
+but human health studies contain uncertainty.
+</p>
+
+</div>
+
+
+
+
+<div class="card">
+
+<h2>Evidence Supporting Concern</h2>
+
+<ul>
+<li>Some compounds require continued study.</li>
+<li>Individual health factors may affect outcomes.</li>
+<li>Some studies show possible associations.</li>
+</ul>
+
+</div>
+
+
+
+
+<div class="card">
+
+<h2>Evidence Supporting Lower Risk</h2>
+
+<ul>
+<li>Large studies do not show coffee causes cancer.</li>
+<li>Some research suggests possible health benefits.</li>
+<li>Typical consumption appears unlikely to be a major risk factor.</li>
+</ul>
+
+</div>
+
+
+
+
+<div class="card">
+
+<h2>Evidence Limitations</h2>
+
+<ul class="warning">
+<li>Many studies show relationships, not direct causes.</li>
+<li>Lifestyle factors can influence results.</li>
+<li>More research can change understanding.</li>
+</ul>
+
+</div>
+
+
+
+
+<div class="card">
+
+<h2>AI Explanation</h2>
+
+<p>
+The strongest evidence does not support the idea that normal coffee
+consumption causes cancer. The evidence suggests a more complex picture
+where context and individual factors matter.
+</p>
+
+</div>
+
+
+
+
+<div class="card decision">
+
+<h2>Your Decision</h2>
+
+<p>
+TruthEngine provides evidence, not conclusions.
+</p>
+
+<p>
+You decide what action makes sense for you.
+</p>
+
+</div>
+
+
+
+</div>
+
+</div>
+
+
+
+<div class="footer">
+
+Transparency creates trust.
+
+</div>
+
+
+</body>
+</html>

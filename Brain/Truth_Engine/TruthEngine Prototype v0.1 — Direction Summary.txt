@@ -1,0 +1,274 @@
+# TruthEngine Prototype v0.1 — Direction Summary
+
+**Status:** Planning Phase
+
+**Purpose:** Define the first small, controlled prototype designed to test the TruthEngine experience with real users before committing to larger product decisions.
+
+---
+
+# Prototype Philosophy
+
+TruthEngine should evolve through a learning loop:
+
+Vision
+
+↓
+
+Principles
+
+↓
+
+Small Prototype
+
+↓
+
+User Feedback
+
+↓
+
+Refined Product Direction
+
+↓
+
+Next Prototype
+
+The goal of the first prototype is not to build the complete TruthEngine platform.
+
+The goal is to discover whether the core experience creates real value.
+
+---
+
+# Prototype Objective
+
+Test whether a structured evidence investigation helps people understand complex topics better than traditional search results or normal AI answers.
+
+The prototype should answer:
+
+1. Does the investigation format improve understanding?
+2. Do users trust transparent evidence explanations?
+3. What information is most valuable to users?
+
+---
+
+# Prototype Scope
+
+Keep Version 0.1 intentionally small.
+
+Core experience:
+
+User Question
+
+↓
+
+Investigation Engine
+
+↓
+
+Structured Evidence Report
+
+↓
+
+User Feedback
+
+---
+
+# Initial User Experience
+
+The user enters a question.
+
+Example:
+
+"Does coffee increase cancer risk?"
+
+TruthEngine produces an investigation report containing:
+
+* Claim analyzed
+* Evidence supporting the claim
+* Evidence challenging the claim
+* Evidence quality
+* Confidence explanation
+* Limitations and uncertainty
+* Plain-language explanation
+* Decision considerations
+
+The user remains the decision-maker.
+
+---
+
+# Prototype Architecture
+
+Initial architecture should be simple.
+
+Possible flow:
+
+Question Input
+
+↓
+
+Claim Identification
+
+↓
+
+Evidence Collection
+
+↓
+
+Evidence Organization
+
+↓
+
+Confidence Assessment
+
+↓
+
+Report Generation
+
+↓
+
+Feedback Collection
+
+---
+
+# What Not To Build Yet
+
+Avoid premature complexity.
+
+Do not focus on:
+
+* Browser extension
+* User accounts
+* Large-scale knowledge graph
+* Autonomous agents
+* Complex memory systems
+* Full reasoning OS architecture
+* Enterprise platform
+
+Those may become future directions after validation.
+
+---
+
+# The "Wow Moment"
+
+The value of TruthEngine is not:
+
+"AI answered my question."
+
+Users already experience that.
+
+The goal is:
+
+"I understand the issue better because I can see the evidence, uncertainty, and reasoning behind it."
+
+The product value is improved understanding and decision quality.
+
+---
+
+# Initial Testing Approach
+
+Use a small set of carefully selected investigations.
+
+Possible examples:
+
+* Coffee and cancer
+* Exercise and lifespan
+* Electric vehicles and environmental impact
+* Remote work productivity
+* Sugar and health
+
+The purpose is testing the investigation experience, not solving every topic.
+
+---
+
+# User Feedback Loop
+
+Feedback should measure:
+
+## Understanding
+
+Did this change how you think about the issue?
+
+Possible responses:
+
+* Yes, significantly
+* Somewhat
+* No
+
+---
+
+## Most Valuable Component
+
+What helped most?
+
+Examples:
+
+* Supporting evidence
+* Conflicting evidence
+* Confidence explanation
+* Source information
+* Limitations
+* Summary explanation
+
+---
+
+## Missing Information
+
+Allow open-ended feedback.
+
+Question:
+
+"What would have made this investigation more useful?"
+
+---
+
+# Parallel Business Learning
+
+While the prototype tests product value, the company should test market value.
+
+Questions:
+
+* Who needs this most?
+* Who experiences the biggest information problem?
+* Who would pay for better evidence analysis?
+
+Possible early audiences:
+
+* Educators
+* Researchers
+* Journalists
+* Professionals
+* Organizations managing information risk
+* Consumers making important decisions
+
+---
+
+# Prototype Success Criteria
+
+Success is not technical completion.
+
+Success means learning:
+
+* Users understand the investigation format.
+* Users value evidence transparency.
+* Users trust the process.
+* Users identify missing capabilities.
+* A clear next product direction emerges.
+
+---
+
+# Development Principle
+
+Build the smallest version that allows reality to provide feedback.
+
+The prototype is not the final product.
+
+The prototype is the instrument used to discover the product.
+
+---
+
+# Next Milestone
+
+Create:
+
+**TruthEngine Prototype v0.1**
+
+A simple interactive investigation experience that transforms a question into a transparent evidence report and collects feedback from real users.

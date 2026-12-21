@@ -45,12 +45,12 @@ public sealed class AgentResponseProtocolHandler
 
 
 
-    internal static BackchannelCommand? ParseEmbeddedCommand(string rawText, string senderName)
+    internal static BackchannelCommand? ParseEmbeddedCommand(string rawText, string senderName, bool suppressMarkerRecoveryNudge = false)
     {
         if (string.IsNullOrWhiteSpace(rawText))
             return null;
 
-        var commandFromBlock = TryParseCommandBlock(rawText, senderName);
+        var commandFromBlock = TryParseCommandBlock(rawText, senderName, suppressMarkerRecoveryNudge);
         if (commandFromBlock != null)
             return commandFromBlock;
 
@@ -73,7 +73,7 @@ public sealed class AgentResponseProtocolHandler
         return null;
     }
 
-    private static BackchannelCommand? TryParseCommandBlock(string rawText, string senderName)
+    private static BackchannelCommand? TryParseCommandBlock(string rawText, string senderName, bool suppressMarkerRecoveryNudge = false)
     {
         if (string.IsNullOrWhiteSpace(rawText))
             return null;
@@ -114,13 +114,58 @@ public sealed class AgentResponseProtocolHandler
             // in practice 2026-09-09: ChristianWolff's audit approvingly described TARS's output
             // as "adhering to the `[APPEND_TO]` guidance", no colon follows the bracket there,
             // and a colon-optional version of this regex chopped the entire rest of a complete,
-            // well-formed audit off at that exact sentence). [COMMAND] and the closing
-            // [/APPEND_TO] tag (some agents emit one, some don't - both are fine) never carry a
-            // trailing colon in real usage and are unambiguous marker syntax on their own, so
-            // those two are matched without requiring one.
-            var nextMarkerMatch = Regex.Match(rawText[contentStart..], @"\[APPEND_TO\]:|\[REQUEST_FILE\]:|\[/APPEND_TO\]|\[COMMAND\]", RegexOptions.IgnoreCase);
-            var contentEnd = nextMarkerMatch.Success ? contentStart + nextMarkerMatch.Index : rawText.Length;
+            // well-formed audit off at that exact sentence). [/APPEND_TO] never carries a trailing
+            // colon in real usage and is unambiguous marker syntax on its own, so it's matched
+            // without requiring one.
+            //
+            // [COMMAND] gets its own, stricter check below rather than joining the alternation
+            // above: confirmed 2026-09-12, a SECOND instance of the exact same failure shape hit a
+            // different Auditor reply, which described the protocol accurately - "...the
+            // `[APPEND_TO]` marker for saving content and the `[COMMAND]` marker for hand-off is
+            // implicitly confirmed..." - a bare, backtick-wrapped mention with no colon and no
+            // accompanying [/COMMAND] anywhere near it. A colon requirement doesn't help here (real
+            // [COMMAND] tags never carry one either), so instead: scan every literal "[COMMAND]"
+            // occurrence in order and only accept the first one that's actually followed by "{"
+            // (allowing whitespace/newlines) - the start of its JSON payload - as the real
+            // hand-off. A prose mention is followed by more words, never "{", so it's skipped and
+            // the scan keeps looking rather than truncating the append there. That earlier incident
+            // silently cut ChristianWolff_Auditor_Audit.md's saved content in half, with the
+            // orphaned tail (including the REAL [COMMAND] block) shoved into a followUpCommand
+            // string that failed to parse as JSON and quietly did nothing - the pipeline only
+            // survived because the agent happened to resend a fresh command on its next turn.
+            Match? nextMarkerMatch = null;
+            foreach (Match candidate in Regex.Matches(rawText[contentStart..], @"\[APPEND_TO\]:|\[REQUEST_FILE\]:|\[/APPEND_TO\]|\[COMMAND\]", RegexOptions.IgnoreCase))
+            {
+                if (!candidate.Value.Equals("[COMMAND]", StringComparison.OrdinalIgnoreCase))
+                {
+                    nextMarkerMatch = candidate;
+                    break;
+                }
+
+                var afterTag = rawText[(contentStart + candidate.Index + candidate.Length)..].TrimStart();
+                if (afterTag.StartsWith("{"))
+                {
+                    nextMarkerMatch = candidate;
+                    break;
+                }
+                // Bare "[COMMAND]" mention in prose, not followed by a JSON payload - not the real
+                // marker, keep scanning for the next candidate instead of stopping here.
+            }
+            var contentEnd = nextMarkerMatch != null ? contentStart + nextMarkerMatch.Index : rawText.Length;
             var appendContent = rawText[contentStart..contentEnd].Trim('\r', '\n');
+
+            // If the agent wrapped its trailing [COMMAND] hand-off in a markdown code fence (seen
+            // in practice - e.g. ChristianWolff's audit reply), the fence's OPENING ``` line lands
+            // inside appendContent: the marker scan above stops exactly at the literal "[COMMAND]"
+            // tag, right after that fence line, so it never gets excluded. Confirmed 2026-09-12:
+            // ChristianWolff_Auditor_Audit.md was saved with a dangling, unmatched ``` at the very
+            // end because of this. Strip one only when it's a bare fence line with nothing else on
+            // it, and only when we already know a [COMMAND] block actually follows - this can never
+            // eat a legitimate closing fence from real content elsewhere in the append.
+            if (nextMarkerMatch != null && rawText[contentEnd..].TrimStart().StartsWith("[COMMAND]", StringComparison.OrdinalIgnoreCase))
+            {
+                appendContent = Regex.Replace(appendContent, @"\r?\n[ \t]*```[ \t]*$", string.Empty);
+            }
 
             if (!string.IsNullOrWhiteSpace(appendPath) && !string.IsNullOrWhiteSpace(appendContent))
             {
@@ -137,7 +182,7 @@ public sealed class AgentResponseProtocolHandler
                 // completes - both actions the agent clearly intended, both actually happen, without a
                 // second round trip through the model.
                 string? followUpCommandJson = null;
-                if (nextMarkerMatch.Success && rawText[contentEnd..].TrimStart().StartsWith("[COMMAND]", StringComparison.OrdinalIgnoreCase))
+                if (nextMarkerMatch != null && rawText[contentEnd..].TrimStart().StartsWith("[COMMAND]", StringComparison.OrdinalIgnoreCase))
                 {
                     var trailingMatch = Regex.Match(rawText[contentEnd..], @"\[COMMAND\]([\s\S]*?)\[\/COMMAND\]", RegexOptions.IgnoreCase);
                     if (trailingMatch.Success)
@@ -177,6 +222,16 @@ public sealed class AgentResponseProtocolHandler
         // the first candidate whose content actually parses as valid JSON - a stray prose mention
         // of "[COMMAND]" is never followed by valid JSON on its own, so it's skipped automatically.
         string blockContent = rawText.Trim();
+        var foundRecognizedCommandBlock = false;
+        // True only for an opening [COMMAND] tag that has a matching [/COMMAND] somewhere after it
+        // - i.e. a real attempted block, not just the bare word appearing in prose. Confirmed
+        // 2026-09-12: TARS2 acknowledged its role with plain prose that merely mentioned "the
+        // specified `[COMMAND]` block format" with no actual block anywhere in the reply, and the
+        // schema-check below (hasUnrecognizedCommandBlock) used to count that bare mention as "a
+        // command block was attempted and failed," wrongly telling TARS2 to resend a command it
+        // never tried to issue. Tracking real spans separately keeps that check scoped to replies
+        // that actually opened AND closed a block.
+        var hadAnyCommandSpan = false;
         var openTagMatches = Regex.Matches(rawText, @"\[COMMAND\]", RegexOptions.IgnoreCase);
         for (int i = openTagMatches.Count - 1; i >= 0; i--)
         {
@@ -185,12 +240,27 @@ public sealed class AgentResponseProtocolHandler
             var closeMatch = Regex.Match(rawText[searchFrom..], @"\[\/COMMAND\]", RegexOptions.IgnoreCase);
             if (!closeMatch.Success) continue;
 
+            hadAnyCommandSpan = true;
             var candidate = rawText[searchFrom..(searchFrom + closeMatch.Index)].Trim();
             try
             {
-                JsonDocument.Parse(candidate);
-                blockContent = candidate;
-                break;
+                // Confirmed 2026-09-12: System.Text.Json happily deserializes ANY well-formed JSON
+                // object into a BackchannelCommand, silently ignoring properties it doesn't
+                // recognize - so a well-formed but wrong-schema block (e.g. an agent replying with
+                // {"action": "session_acknowledgment", "status": "ready", ...} instead of the real
+                // {"command": "...", ...} vocabulary) used to parse "successfully" into an empty,
+                // useless command (blank Command, no RouteTo/Payload) instead of being rejected -
+                // seen when Spock recovered from a false-positive marker nudge with exactly this
+                // shape and the resulting empty chat_request silently went nowhere. Require a real,
+                // non-empty Command before accepting this candidate as the real block; otherwise
+                // keep scanning further back, exactly as if this candidate hadn't parsed at all.
+                var candidateCmd = JsonSerializer.Deserialize<BackchannelCommand>(candidate, JsonOptions);
+                if (candidateCmd != null && !string.IsNullOrWhiteSpace(candidateCmd.Command))
+                {
+                    blockContent = candidate;
+                    foundRecognizedCommandBlock = true;
+                    break;
+                }
             }
             catch (JsonException)
             {
@@ -199,10 +269,27 @@ public sealed class AgentResponseProtocolHandler
             }
         }
 
+        // At least one real [COMMAND]...[/COMMAND] span was present in the reply, but nothing
+        // inside it deserialized into a real, non-empty command (see loop above) - the reply
+        // intended to issue a command and failed, which is a different, more specific failure than
+        // "no marker at all" below. Deliberately keyed on hadAnyCommandSpan, not openTagMatches.Count
+        // - a bare "[COMMAND]" mention in prose with no closing tag must never count here.
+        var hasUnrecognizedCommandBlock = hadAnyCommandSpan && !foundRecognizedCommandBlock;
+
         BackchannelCommand? cmd = null;
         try
         {
             cmd = JsonSerializer.Deserialize<BackchannelCommand>(blockContent, JsonOptions);
+            if (hasUnrecognizedCommandBlock)
+            {
+                // blockContent fell back to the untouched raw reply (no candidate above
+                // qualified) - only treat this as a real command if the ENTIRE reply happens to
+                // be one bare, schema-correct JSON object, not just "happened not to throw."
+                if (cmd == null || string.IsNullOrWhiteSpace(cmd.Command))
+                {
+                    cmd = null;
+                }
+            }
         }
         catch (JsonException)
         {
@@ -244,8 +331,26 @@ public sealed class AgentResponseProtocolHandler
             // exactly as before, and only nudges when the agent has clearly written substantive
             // content that never got marked for saving.
             var hasAnyMarker = Regex.IsMatch(rawText, @"\[APPEND_TO\]:|\[REQUEST_FILE\]:|\[COMMAND\]", RegexOptions.IgnoreCase);
-            if (!hasAnyMarker && rawText.Trim().Length > 500)
+            if (hasUnrecognizedCommandBlock)
             {
+                // A [COMMAND]{...}[/COMMAND] block was present but didn't use the real vocabulary
+                // (e.g. {"action": "...", "status": "..."} instead of {"command": "...", ...}) -
+                // tell the agent exactly what's expected instead of silently no-op'ing, same spirit
+                // as the "forgot the marker entirely" nudge below but for a different failure shape.
+                cmd.Payload = JsonDocument.Parse(JsonSerializer.Serialize(new
+                {
+                    message = "Your [COMMAND]{...}[/COMMAND] block didn't include a recognized 'command' field, so nothing was executed. Use the real schema, e.g. {\"command\": \"do_job\", \"routeto\": \"...\", \"jobSheet\": \"...\", \"tag\": \"...\"} (or \"chat_request\", \"append_file\", \"stage_artifact\", etc. in place of \"do_job\") - resend with a valid command."
+                })).RootElement;
+            }
+            else if (!suppressMarkerRecoveryNudge && !hasAnyMarker && rawText.Trim().Length > 500)
+            {
+                // suppressMarkerRecoveryNudge is set only for the direct reply to a boot_identity
+                // handshake (see AgentViewModel.SendMessageAsync) - confirmed 2026-09-12: this
+                // exact nudge false-fired on Spock's boot ack, which legitimately has no action to
+                // take but ran past 500 characters purely by restating the injected identity
+                // variables back in a bulleted list. Skipping it structurally for that one known
+                // turn, rather than guessing from reply content, avoids the false trigger without
+                // touching the length threshold this same check relies on everywhere else.
                 cmd.Payload = JsonDocument.Parse(JsonSerializer.Serialize(new
                 {
                     message = "Your last reply looked like real content, but it didn't start with a recognized action marker (`[APPEND_TO]: \"<filename>\"`, `[REQUEST_FILE]: \"<path>\"`, or a `[COMMAND]{...}[/COMMAND]` block), so nothing was saved and nothing was sent anywhere. If you meant to save that content, resend it now with the correct marker as the very first line, followed by the content again."

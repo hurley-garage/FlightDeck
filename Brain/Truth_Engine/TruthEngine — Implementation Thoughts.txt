@@ -1,0 +1,80 @@
+# TruthEngine — Implementation Thoughts (Working Notes)
+
+**Status:** Brainstorming / Architecture Exploration
+
+**Purpose:** Capture implementation ideas, architectural principles, and product direction without committing to final technical decisions.
+
+---
+
+# Guiding Principle
+
+TruthEngine should solve one problem exceptionally well:
+
+> **Help people make better-informed decisions by organizing evidence, explaining uncertainty, and making reasoning more transparent.**
+
+TruthEngine is **not** intended to determine absolute truth.
+
+Instead, it helps users understand:
+
+* What claims exist
+* What evidence supports them
+* What evidence challenges them
+* How reliable the evidence appears
+* Where uncertainty remains
+* Why a confidence assessment exists
+
+The human remains the final decision-maker.
+
+---
+
+# Philosophy
+
+TruthEngine should not behave like a chatbot that simply produces answers.
+
+Instead, it should produce structured investigations that improve human reasoning.
+
+The goal is not:
+
+> "Here is the answer."
+
+The goal is:
+
+> "Here is the evidence, here is the reasoning, here are the uncertainties, and here is why."
+
+---
+
+# Current Thinking
+
+At this stage, TruthEngine appears to be closer to an **Evidence Engine** than a traditional "Reasoning OS."
+
+The implementation should remain intentionally small until the core experience proves valuable.
+
+Avoid building unnecessary infrastructure before validating the investigation experience.
+
+---
+
+# Internal Implementation Naming
+
+Current implementation thinking:
+
+The first system being built is referred to internally as the **Investigation Engine**.
+
+This name describes the core capability being developed:
+
+A system that transforms questions into structured investigations by organizing claims, evidence, confidence, uncertainty, and explanations.
+
+TruthEngine remains the broader product and company vision.
+
+The relationship:
+
+```text
+TruthEngine
+|
+└── Investigation Engine
+    |
+    ├── Claim Identification
+    ├── Evidence Retrieval
+    ├── Evidence Evaluation
+    ├── Confidence Assessment
+    ├── Explanation Generation
+    └── Investigation Report Generation

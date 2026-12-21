@@ -1,0 +1,200 @@
+# MVP Candidate — TARS / Session Close Summary Integration
+
+## 1. MVP Identity
+
+**Name:**
+TARS / Session Close Summary Integration
+
+**Type:**
+Temporary MVP Task Candidate
+
+**Location:**
+`/MVP_Backlog/Candidates/`
+
+**Origin:**
+Fresh-session V6/V7 validation and continuity testing.
+
+**Status:**
+Candidate — Not Yet Active
+
+---
+
+## 2. Why This MVP Exists
+
+Fresh-session testing demonstrated that useful day-to-day collaboration context can be reconstructed from project artifacts without preserving the previous conversation.
+
+The testing also clarified an important separation:
+
+**TARS profile**
+→ stable TARS behavior and durable TARS knowledge.
+
+**Session Close Summary**
+→ recent, day-to-day durable collaboration context that can help the next session.
+
+**Session Handoff**
+→ authoritative current runtime state.
+
+**Project / MVP / Process artifacts**
+→ project knowledge, procedures, experiments, and evidence.
+
+This MVP exists to test whether recent collaboration context can be carried through `Session_Close_Summary.md` rather than being held unnecessarily in the TARS profile.
+
+---
+
+## 3. Experimental Question
+
+> **Can Session Close Summary reliably carry recent durable collaboration context into a fresh TARS session without requiring that context to become part of the stable TARS profile?**
+
+---
+
+## 4. Scope
+
+The MVP should examine only the plumbing between TARS startup and the existing project continuity system.
+
+It may test:
+
+* what session-level information belongs in `Session_Close_Summary.md`;
+* what information should remain in TARS;
+* how the next fresh session uses the Close Summary;
+* whether `Session_Handoff.md` remains authoritative runtime state;
+* whether recent context improves fresh-session reconstruction;
+* whether the separation reduces unnecessary TARS-profile context.
+
+---
+
+## 5. What This MVP Should Not Do
+
+The MVP should not:
+
+* redesign TARS;
+* redesign the project startup architecture;
+* redesign Session Handoff;
+* create a new memory architecture;
+* automatically classify every piece of knowledge;
+* remove all project context from TARS immediately;
+* change established runtime authority;
+* create automatic document-management machinery;
+* introduce V8 behavior merely because it is conceivable.
+
+The purpose is to test the smallest useful integration.
+
+---
+
+## 6. Proposed Boundary Under Test
+
+The intended separation is:
+
+**TARS**
+Stable collaborator identity, behavior, and durable TARS knowledge.
+
+**Session Close Summary**
+Recent session learning and day-to-day durable context useful to the next session.
+
+**Session Handoff**
+Authoritative runtime state.
+
+**Project Artifacts**
+Project/process knowledge, procedures, experiments, and evidence.
+
+The MVP should determine whether this boundary works reliably in actual use.
+
+---
+
+## 7. Key Authority Rule
+
+`Session_Close_Summary.md` is supporting startup context.
+
+It must not replace or override `Session_Handoff.md`.
+
+If recent session context conflicts with authoritative runtime state:
+
+**Session Handoff controls current execution.**
+
+The Close Summary informs understanding but does not establish runtime authority.
+
+---
+
+## 8. Expected Behavior
+
+At startup:
+
+**TARS profile**
+→ establishes TARS behavior.
+
+**Session Close Summary**
+→ provides relevant recent collaboration learning.
+
+**Session Handoff**
+→ establishes current runtime position.
+
+**Project artifacts**
+→ provide required project/process context.
+
+TARS then determines the next useful action and drives normally.
+
+---
+
+## 9. Success Criteria
+
+The MVP succeeds if testing provides evidence that:
+
+1. Recent collaboration learning can be preserved in `Session_Close_Summary.md`.
+2. A fresh TARS can use that context effectively.
+3. Stable TARS behavior does not need to contain unnecessary session-specific information.
+4. Session Handoff remains the authoritative runtime state.
+5. The separation does not create ambiguity about authority or active work.
+6. Fresh-session startup remains capable without requiring Doc to reconstruct the previous session manually.
+
+A successful result may confirm the proposed separation, reveal missing boundaries, or show that some information belongs elsewhere.
+
+---
+
+## 10. Change Boundary
+
+This is a **review/test MVP**, not an immediate architecture rewrite.
+
+No permanent TARS or project startup behavior should be changed solely because this candidate exists.
+
+Any resulting process or TARS changes should be separately evaluated after evidence is collected.
+
+---
+
+## 11. Relationship to V8
+
+This candidate is a potential first piece of **V8 plumbing**.
+
+V7 established the stable collaborative operating profile.
+
+V8 may begin integrating TARS with the project's existing continuity system by testing whether recent collaboration context can move from the TARS profile into the Session Close Summary.
+
+V8 behavior should be based on the result of this experiment rather than assumed in advance.
+
+---
+
+## 12. Candidate Status
+
+**Status:** Candidate — Not Yet Active
+
+**Backlog Status:** Not yet selected for execution.
+
+**Active MVP:** None.
+
+**Next Decision:** Determine when this candidate should enter the MVP backlog and be tested.
+
+---
+
+## 13. Design Principle
+
+Do not make TARS remember what the project continuity system can reliably preserve.
+
+Preserve:
+
+**stable capability in TARS**
+
+and:
+
+**recent durable collaboration context in Session Close Summary**
+
+while keeping:
+
+**current execution state in Session Handoff.**

@@ -1,0 +1,316 @@
+# TruthEngine — Architecture Principles
+
+**Status:** Living Document
+
+**Purpose:** Define the enduring principles that guide TruthEngine's design, architecture, and evolution regardless of implementation details or technology choices.
+
+---
+
+# Core Mission
+
+TruthEngine exists to help people make better-informed decisions by organizing evidence, increasing transparency, explaining uncertainty, and improving human understanding.
+
+TruthEngine is not an authority on truth.
+
+It is a system that helps people evaluate evidence more effectively.
+
+---
+
+# First Principle
+
+**Evidence before conclusions.**
+
+TruthEngine should begin with evidence, not opinions.
+
+Every report should explain:
+
+* What evidence exists
+* Why the evidence matters
+* How strong the evidence appears
+* Where uncertainty remains
+
+The user draws the final conclusion.
+
+---
+
+# Human Judgment Remains Central
+
+TruthEngine supports human reasoning.
+
+It does not replace it.
+
+The system should never encourage users to outsource critical thinking.
+
+Its responsibility is to improve understanding, not make decisions on behalf of people.
+
+---
+
+# Transparency Builds Trust
+
+Every important output should be explainable.
+
+Users should understand:
+
+* Why confidence is high or low
+* Why evidence conflicts
+* Why experts disagree
+* Why conclusions remain uncertain
+
+Confidence without explanation should be avoided.
+
+---
+
+# Uncertainty Is Valuable
+
+Uncertainty is not a weakness.
+
+It is useful information.
+
+TruthEngine should clearly identify:
+
+* Unknowns
+* Assumptions
+* Conflicting evidence
+* Research limitations
+* Areas requiring further study
+
+Honest uncertainty increases credibility.
+
+---
+
+# Investigations Are First-Class Objects
+
+The primary unit of TruthEngine is an Investigation.
+
+Not:
+
+* conversations
+* prompts
+* chat sessions
+
+Each investigation represents an organized evaluation of a question or claim.
+
+Investigations should be reusable, updateable, and expandable over time.
+
+---
+
+# Questions Lead to Claims
+
+Users naturally ask questions.
+
+Internally, TruthEngine may transform those questions into one or more claims that can be investigated systematically.
+
+Example:
+
+Question:
+
+"Does coffee increase cancer risk?"
+
+Possible underlying claims:
+
+* Coffee causes cancer.
+* Coffee reduces cancer risk.
+* Coffee has different effects depending on context.
+
+This separation allows more precise evidence evaluation.
+
+---
+
+# The Engine Is Independent
+
+TruthEngine should separate its reasoning and evidence engine from its user interfaces.
+
+Possible interfaces include:
+
+* Web application
+* Browser extension
+* Mobile application
+* API
+* Enterprise platform
+* Education tools
+
+The investigation engine should remain independent of any one interface.
+
+---
+
+# Interfaces Should Be Consistent
+
+Regardless of where TruthEngine appears, users should experience the same investigation philosophy.
+
+Every interface should communicate:
+
+* Evidence
+* Confidence
+* Context
+* Limitations
+* Transparency
+
+The presentation may differ.
+
+The principles should not.
+
+---
+
+# Simplicity Before Scale
+
+Version 1 should remain intentionally small.
+
+Do not build infrastructure simply because it may become useful later.
+
+Every new capability should solve a demonstrated problem.
+
+Complexity should be earned through real user needs.
+
+---
+
+# Modular Architecture
+
+TruthEngine should evolve through replaceable components.
+
+Possible modules include:
+
+* Claim Identification
+* Evidence Retrieval
+* Evidence Evaluation
+* Confidence Assessment
+* Explanation Generation
+* Report Generation
+
+Modules should be replaceable without redesigning the entire system.
+
+---
+
+# Structured Reports Over Conversations
+
+The primary product experience should be a structured investigation report.
+
+Conversation may assist the experience, but it should not replace the report.
+
+A well-organized investigation is easier to review, compare, and update than a chat transcript.
+
+---
+
+# Living Investigations
+
+Investigations should evolve as knowledge changes.
+
+When new evidence appears:
+
+* Evidence may change.
+* Confidence may change.
+* Explanations may change.
+* Linked investigations may also change.
+
+TruthEngine should treat knowledge as something that develops over time.
+
+---
+
+# Explain Confidence
+
+Confidence should never be a mysterious score.
+
+Users should understand:
+
+* What contributes to confidence
+* What lowers confidence
+* What evidence is missing
+* What could change the assessment
+
+Transparency is more important than precision.
+
+---
+
+# Source Transparency
+
+Evidence should be accompanied by meaningful context about its origin.
+
+Whenever possible, distinguish between:
+
+* Meta analyses
+* Systematic reviews
+* Randomized controlled trials
+* Observational studies
+* Government publications
+* Scientific organizations
+* Expert consensus
+* Expert opinion
+
+Helping users understand evidence quality is more valuable than simply listing citations.
+
+---
+
+# Technology Is Replaceable
+
+TruthEngine should avoid depending on any single AI model, vendor, or technology.
+
+Models, databases, retrieval systems, and interfaces will evolve.
+
+The architecture should allow components to be upgraded without changing the core mission.
+
+---
+
+# Responsible AI
+
+AI is a tool that enhances human capability.
+
+TruthEngine demonstrates responsible AI by:
+
+* Increasing transparency
+* Organizing evidence
+* Explaining reasoning
+* Supporting learning
+* Preserving human accountability
+
+The goal is collaboration between humans and AI, not replacement.
+
+---
+
+# Long-Term Evolution
+
+TruthEngine should evolve naturally.
+
+A possible progression:
+
+Evidence Engine
+
+↓
+
+Investigation Platform
+
+↓
+
+Knowledge Network
+
+↓
+
+Evidence Graph
+
+↓
+
+Reasoning Platform
+
+↓
+
+Potential Cognitive or Reasoning Operating System
+
+Each stage should emerge because it provides meaningful value, not because it follows a predetermined roadmap.
+
+---
+
+# Guiding Question
+
+Before implementing any new feature, ask:
+
+**"Does this help people evaluate evidence more clearly, or are we adding complexity without improving understanding?"**
+
+If the feature does not improve the investigation experience, it should be reconsidered or postponed.
+
+---
+
+# Vision Statement
+
+TruthEngine is building an evidence layer for human decision-making.
+
+Its purpose is not to tell people what to believe.
+
+Its purpose is to help people understand why they might believe something, how strong the supporting evidence is, where uncertainty remains, and ultimately enable them to make better-informed decisions.

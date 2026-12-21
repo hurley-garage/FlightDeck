@@ -1,0 +1,241 @@
+# Master Timeline (Working Draft)
+
+Purpose:
+This is the chronological backbone of the book.
+Dates are approximate until verified.
+Update as memories return.
+
+==========================================================
+CHILDHOOD
+==========================================================
+
+~1960s/1970s
+- Born
+- Grew up in apartment complex
+- Father becomes primary influence
+- Introduced to science fiction
+- Introduced to Avalon Hill strategy games
+- Learned curiosity through conversations with Dad
+
+Elementary School
+- Weed eater business begins
+- Mowed apartment lawns
+- Learned value of work
+- First entrepreneurial experience
+- First lesson:
+  Find a problem → Solve it → People pay for value
+
+==========================================================
+EARLY TECHNOLOGY
+==========================================================
+
+~Age 11-12
+- First exposure to Pong
+
+~Age 13-14
+- Atari game system
+- Video games fuel interest in technology
+
+High School
+- Teletype terminal
+- First "Hello World"
+- Language unknown
+- First realization computers follow logic
+
+North Central High School
+- Apple computers
+- Pascal programming
+- First formal programming class
+
+Christmas (High School)
+- Dad gives Commodore 64
+- Begins programming at home
+- Starts imagining building software
+
+==========================================================
+PURDUE UNIVERSITY
+==========================================================
+
+~1984 (Approx.)
+- Starts Purdue University
+- Computer Science major
+
+Freshman Year
+- Struggles academically
+- Bad Dean's List
+- Receives warning letter
+- Turns performance around
+
+Following Semester
+- Straight A's
+- Good Dean's List
+
+Purdue Years
+- Assembly language
+- Transition to C
+- Data Structures
+- Algorithms
+- Linked Lists
+- Compiler/Interpreter course
+- EE logic circuits
+- Graduate AI Tic-Tac-Toe course
+- Computer labs become second home
+
+Key Professor
+- Encourages staying in Computer Science
+- Helps through difficult algorithm bug
+- Prevents possible major change
+
+PUCC Employment
+- Paid student developer
+- Builds Purdue PC Management System
+- Inventory
+- Repair tracking
+- Parts management
+- First production system people depended on
+
+Funding
+- Dad pays first four years
+- Fifth year funded with government assistance
+- Works while attending school
+
+Dad
+- Visits Purdue
+- Grocery shopping
+- Buys books, clothes, supplies
+- Constant encouragement
+- Brags about son's accomplishments
+
+==========================================================
+IBM
+==========================================================
+
+May 1989
+- Graduates Purdue
+- Starts IBM Boca Raton
+- OS/2 Development Labs
+- Starting salary: $35,000
+
+Early IBM
+- Plant floor systems
+- DDMS
+- CS/2
+- Async driver
+- Hardware debugging
+- Logic analyzers
+- Line analyzers
+- Industrial communications
+
+Trade Show
+- Token Ring demonstration
+- Briefcase knocks cable loose
+- Helps restore network
+
+Reward
+- Receives pre-release 486 prototype workstation
+
+Application Generator
+- Personal side project
+- Metadata-driven applications
+- IBM architect requests enhancements
+- Marketing adopts project
+- Customer funds early work ($10K)
+
+France
+- Receives IBM France opportunity
+- (Placeholder for future chapter)
+
+Amoco
+- DDMS timing issue
+- Emergency customer trip
+- Hotel payment incident
+- IBM AE helps financially
+- Receives customer award
+
+IBM Reputation
+- Problem solver
+- Hardware/software expert
+- Works beyond expectations
+- People seek help with difficult problems
+
+Dad's Advice
+- Learn the job
+- Learn the business
+- Spend five years
+- Then build your own company
+
+==========================================================
+FIRST COMPANY
+==========================================================
+
+~1994
+- Leaves IBM
+- Co-founds Millennium Technologies
+  (Exact spelling TBD)
+
+Founders
+- Three partners
+- Technology
+- Marketing (Guy?)
+- Project management/customer-facing
+
+IBM Meeting
+- IBM believes company forming internally
+- Founders instead announce resignation
+
+First Revenue
+- IBM data collection hardware sales
+
+First Major Customer
+- Beloit Paper Corporation
+- Wins project IBM had pursued for years
+- Uses deep OS/2 and plant-floor knowledge
+- Customizes IBM technology
+- Multi-million-dollar manufacturing projects
+
+==========================================================
+LATER CAREER (Placeholders)
+==========================================================
+
+- Transaction Processor
+- Rollback across multiple databases
+- Company #2
+- Company #3
+- Sale of company
+- Enterprise frameworks
+- Consulting
+- Architecture
+- Radio station
+- Dateline involvement
+- AI projects
+- Modern development
+- ChatGPT/OpenAI era
+- Writing this book
+
+==========================================================
+PERSONAL THREADS (Continuous)
+==========================================================
+
+Father
+- Hero
+- Mentor
+- Encourager
+- Lifelong supporter
+- Bragged constantly
+- Wanted to build something together
+- Passed away before it happened
+
+Core Pattern
+Observe
+→ Understand
+→ Build
+→ Abstract
+→ Automate
+→ Teach
+→ Repeat
+
+Book Theme
+Curiosity became understanding.
+Understanding became systems.
+Systems became businesses.
+Businesses became a way to improve people's lives.

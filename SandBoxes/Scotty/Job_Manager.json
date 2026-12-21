@@ -1,0 +1,72 @@
+{
+  "protocol": "vertex-agent-backchannel-v1",
+  "workflow": "CuriosityRemains_Verification",
+  "state_machine": {
+    "INIT": [
+      {
+        "command": "stage_artifact",
+        "routeto": "Book Reviewer",
+        "payload": { "path": "Jobs/Job_Book_Reviewer.json" }
+      },
+      {
+        "command": "do_job",
+        "routeto": "Book Reviewer",
+        "jobSheet": "Job_Book_Reviewer.json",
+        "tag": "INIT",
+        "payload": {
+          "return_tag": "STEP_1_REVIEW",
+          "manager_sheet": "Job_Manager.json"
+        }
+      }
+    ],
+    "STEP_1_REVIEW": [
+      {
+        "command": "stage_artifact",
+        "routeto": "Review Validator",
+        "payload": { "path": "Jobs/Job_Review_Validator.json" }
+      },
+      {
+        "command": "do_job",
+        "routeto": "Review Validator",
+        "jobSheet": "Job_Review_Validator.json",
+        "tag": "INIT",
+        "payload": {
+          "return_tag": "STEP_2_VALIDATION",
+          "manager_sheet": "Job_Manager.json"
+        }
+      }
+    ],
+    "STEP_2_VALIDATION": [
+      {
+        "command": "stage_artifact",
+        "routeto": "Auditor",
+        "payload": { "path": "Jobs/Job_Auditor.json" }
+      },
+      {
+        "command": "do_job",
+        "routeto": "Auditor",
+        "jobSheet": "Job_Auditor.json",
+        "tag": "INIT",
+        "payload": {
+          "return_tag": "STEP_3_AUDIT",
+          "manager_sheet": "Job_Manager.json"
+        }
+      }
+    ],
+    "STEP_3_AUDIT": [
+      {
+        "command": "chat_request",
+        "payload": {
+          "message": "All pipeline stages are complete. Attached: your protocol instructions and every stage's output file. Compose the final completion/status report summarizing what happened at each stage (review, validation, audit) and write it via append_file to Scotty_Manager_Completion.md.",
+          "attachments": [
+            { "path": "Lesson/Lesson_Book_Review.md" },
+            { "path": "Brain/Experiments/EXP_CuriosityRemains_Book/EXP_CuriosityRemains_Book_STEP_1_Review/TARS_BookReviewer_Review.md" },
+            { "path": "Brain/Experiments/EXP_CuriosityRemains_Book/EXP_CuriosityRemains_Book_STEP_1_Review/TARS_BookReviewer_Observation.md" },
+            { "path": "Brain/Experiments/EXP_CuriosityRemains_Book/EXP_CuriosityRemains_Book_STEP_1_Review/Spock_ReviewValidator_Validation.md" },
+            { "path": "Brain/Experiments/EXP_CuriosityRemains_Book/EXP_CuriosityRemains_Book_STEP_1_Review/ChristianWolff_Auditor_Audit.md" }
+          ]
+        }
+      }
+    ]
+  }
+}

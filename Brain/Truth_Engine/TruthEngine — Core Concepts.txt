@@ -1,0 +1,410 @@
+# TruthEngine — Core Concepts
+
+**Status:** Living Document
+
+**Purpose:** Define the core concepts that form the foundation of TruthEngine. These definitions create a shared vocabulary for product design, engineering, documentation, business strategy, and future development.
+
+---
+
+# TruthEngine
+
+TruthEngine is an evidence and reasoning platform designed to help people make better-informed decisions.
+
+It does not determine truth.
+
+Instead, it organizes evidence, explains confidence, highlights uncertainty, and provides the context needed for human judgment.
+
+---
+
+# Investigation
+
+An **Investigation** is the fundamental object within TruthEngine.
+
+Every interaction ultimately becomes an investigation.
+
+An investigation organizes everything known about a question or claim into a structured, transparent report.
+
+An investigation may contain:
+
+* Question
+* Canonical Claim(s)
+* Supporting Evidence
+* Contradicting Evidence
+* Source Information
+* Confidence Assessment
+* Limitations
+* Explanation
+* Decision Considerations
+* Change History
+
+Investigations should be reusable, updateable, and expandable over time.
+
+---
+
+# Question
+
+A question is the user's starting point.
+
+Examples:
+
+* Does coffee increase cancer risk?
+* Is remote work more productive?
+* Does intermittent fasting improve health?
+
+Questions provide the entry into the investigation process.
+
+---
+
+# Claim
+
+A claim is a specific statement that can be evaluated using evidence.
+
+Examples:
+
+* Coffee causes cancer.
+* Coffee reduces cancer risk.
+* Remote work improves productivity.
+
+A single question may produce multiple claims.
+
+Claims are expected to become reusable knowledge objects shared across investigations.
+
+---
+
+# Evidence
+
+Evidence is information that supports or challenges a claim.
+
+Evidence may include:
+
+* Scientific studies
+* Government publications
+* Official statistics
+* Historical records
+* Expert consensus
+* Verified observations
+* Primary documentation
+
+Evidence is organized—not merely collected.
+
+---
+
+# Supporting Evidence
+
+Evidence that strengthens a claim.
+
+TruthEngine should explain:
+
+* Why it supports the claim
+* How strong it appears
+* What limitations exist
+
+---
+
+# Contradicting Evidence
+
+Evidence that challenges or weakens a claim.
+
+Contradicting evidence should always be visible when relevant.
+
+Users should understand both sides of the available information.
+
+---
+
+# Source
+
+A source is the origin of evidence.
+
+Examples include:
+
+* Peer-reviewed journals
+* Government agencies
+* Universities
+* Professional organizations
+* Original documents
+* Expert publications
+
+TruthEngine evaluates evidence—not simply popularity.
+
+---
+
+# Source Quality
+
+Different sources provide different levels of confidence.
+
+Factors may include:
+
+* Peer review
+* Independence
+* Methodology
+* Reputation
+* Transparency
+* Data availability
+
+Source quality contributes to confidence but does not automatically determine truth.
+
+---
+
+# Context
+
+Context provides information necessary to correctly interpret evidence.
+
+Examples:
+
+* Population studied
+* Geographic differences
+* Historical period
+* Medical conditions
+* Sample size
+* Study design
+
+Without context, evidence can easily be misunderstood.
+
+---
+
+# Confidence
+
+Confidence represents how strongly the available evidence supports the current understanding of a claim.
+
+Confidence is not certainty.
+
+Confidence should always be accompanied by an explanation.
+
+Possible future components:
+
+* Evidence Quality
+* Agreement Across Studies
+* Causality Strength
+* Evidence Quantity
+* Evidence Recency
+
+Confidence should remain transparent rather than mysterious.
+
+---
+
+# Uncertainty
+
+Uncertainty represents what is not currently known.
+
+Examples include:
+
+* Conflicting results
+* Missing data
+* Small sample sizes
+* Research limitations
+* Unknown long-term effects
+
+TruthEngine treats uncertainty as valuable information rather than something to hide.
+
+---
+
+# Explanation
+
+The explanation summarizes the investigation in plain language.
+
+Its purpose is to help users understand:
+
+* What was found
+* Why confidence exists
+* Why disagreement exists
+* What important limitations remain
+
+Explanations should be understandable without sacrificing accuracy.
+
+---
+
+# Decision Considerations
+
+TruthEngine provides information for decisions.
+
+It does not make decisions.
+
+Decision considerations summarize factors a reasonable person may wish to think about before acting.
+
+The final decision always belongs to the user.
+
+---
+
+# Transparency
+
+Transparency means users can understand how an investigation reached its conclusions.
+
+Whenever possible, TruthEngine should explain:
+
+* Where evidence came from
+* How evidence was evaluated
+* Why confidence was assigned
+* What assumptions were made
+* What remains uncertain
+
+Transparency is one of the foundations of trust.
+
+---
+
+# Knowledge
+
+Knowledge within TruthEngine is expected to evolve.
+
+As evidence changes:
+
+* Investigations update.
+* Claims update.
+* Confidence changes.
+* Explanations improve.
+
+TruthEngine represents the current state of available evidence rather than permanent conclusions.
+
+---
+
+# Evidence Network
+
+Over time, investigations and claims will naturally become connected.
+
+For example:
+
+Coffee
+
+↓
+
+Cancer
+
+↓
+
+Cardiovascular Disease
+
+↓
+
+Sleep
+
+↓
+
+Diabetes
+
+↓
+
+Longevity
+
+Shared evidence may strengthen multiple investigations simultaneously.
+
+This interconnected structure may eventually become an Evidence Network or Knowledge Graph.
+
+---
+
+# Investigation Lifecycle
+
+Every investigation follows the same general process.
+
+Question
+
+↓
+
+Claim Identification
+
+↓
+
+Evidence Collection
+
+↓
+
+Evidence Evaluation
+
+↓
+
+Confidence Assessment
+
+↓
+
+Explanation
+
+↓
+
+Structured Report
+
+↓
+
+Future Updates
+
+---
+
+# Engine
+
+The TruthEngine Engine is the collection of systems responsible for creating investigations.
+
+Possible responsibilities include:
+
+* Identifying claims
+* Retrieving evidence
+* Organizing information
+* Evaluating evidence
+* Estimating confidence
+* Producing explanations
+* Generating reports
+
+The engine should remain independent from user interfaces.
+
+---
+
+# Interface
+
+Interfaces present investigations to users.
+
+Possible interfaces include:
+
+* Web application
+* Browser extension
+* Mobile application
+* API
+* Enterprise dashboard
+* Educational platform
+
+Interfaces may change over time.
+
+The underlying investigation model should remain consistent.
+
+---
+
+# Human-AI Collaboration
+
+TruthEngine is built on the principle that AI enhances human reasoning rather than replacing it.
+
+AI contributes:
+
+* Organization
+* Analysis
+* Summarization
+* Pattern recognition
+* Evidence synthesis
+
+Humans contribute:
+
+* Judgment
+* Values
+* Context
+* Goals
+* Accountability
+
+TruthEngine exists to strengthen this collaboration.
+
+---
+
+# Living Knowledge
+
+TruthEngine should never assume knowledge is finished.
+
+Every investigation is a living representation of current understanding.
+
+As new evidence appears, investigations should improve rather than be replaced.
+
+Knowledge is expected to evolve.
+
+TruthEngine should evolve with it.
+
+---
+
+# Core Philosophy
+
+TruthEngine does not tell people what to think.
+
+TruthEngine helps people think more clearly.
+
+Its purpose is to organize evidence, explain reasoning, communicate uncertainty, and empower people to make better-informed decisions through transparent investigation.

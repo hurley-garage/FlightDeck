@@ -5,6 +5,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using Dashboard.Models;
+using Dashboard.Services.AIServices;
 
 namespace Dashboard.Services.AIServices.Gemini;
 
@@ -13,17 +14,6 @@ public abstract class BaseGeminiAIService : IAIService
     protected readonly HttpClient HttpClient = new();
     protected readonly List<ChatMessagePayload> History = new();
     protected string Model;
-
-    private const int MaxRetries = 6;
-    private static readonly TimeSpan[] RetryDelays =
-    {
-        TimeSpan.FromSeconds(10),
-        TimeSpan.FromSeconds(20),
-        TimeSpan.FromSeconds(30),
-        TimeSpan.FromSeconds(60),
-        TimeSpan.FromSeconds(120),
-        TimeSpan.FromSeconds(240)
-    };
 
     protected BaseGeminiAIService(string model)
     {
@@ -258,75 +248,34 @@ public abstract class BaseGeminiAIService : IAIService
         return replyText;
     }
 
-    private async Task<HttpResponseMessage> SendWithRetryAsync(
+    private Task<HttpResponseMessage> SendWithRetryAsync(
         string url,
         string requestJson,
         CancellationToken cancellationToken,
         IProgress<string>? status)
     {
-        for (var attempt = 0; ; attempt++)
-        {
-            try
+        return AIRetryHelper.SendWithRetryAsync(
+            HttpClient,
+            async ct =>
             {
-                using var request = new HttpRequestMessage(HttpMethod.Post, url)
+                var request = new HttpRequestMessage(HttpMethod.Post, url)
                 {
                     Content = new StringContent(requestJson, Encoding.UTF8, "application/json")
                 };
 
-                await PrepareRequestHeadersAsync(request, cancellationToken);
-
-                var response = await HttpClient.SendAsync(
-                    request,
-                    HttpCompletionOption.ResponseHeadersRead,
-                    cancellationToken);
-
-                if (!IsRetryableStatusCode(response.StatusCode) || attempt >= MaxRetries)
-                    return response;
-
-                var rawJson = await response.Content.ReadAsStringAsync(cancellationToken);
-                var delay = GetRetryDelay(response, rawJson, attempt);
-                var reason = GetRetryReason(response.StatusCode);
-                response.Dispose();
-
-                await WaitBeforeRetryAsync(delay, attempt + 1, status, cancellationToken, reason);
-            }
-            catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested)
-            {
-                if (attempt >= MaxRetries) throw;
-                var delay = RetryDelays[Math.Min(attempt, RetryDelays.Length - 1)];
-                await WaitBeforeRetryAsync(delay, attempt + 1, status, cancellationToken, "Transient timeout");
-            }
-            catch (HttpRequestException)
-            {
-                if (attempt >= MaxRetries) throw;
-                var delay = RetryDelays[Math.Min(attempt, RetryDelays.Length - 1)];
-                await WaitBeforeRetryAsync(delay, attempt + 1, status, cancellationToken, "Transient network error");
-            }
-        }
+                await PrepareRequestHeadersAsync(request, ct);
+                return request;
+            },
+            cancellationToken,
+            status,
+            resolveProviderDelay: TryGetGeminiRetryDelayFromBody);
     }
 
-    private static bool IsRetryableStatusCode(System.Net.HttpStatusCode statusCode)
+    // Gemini returns its suggested retry delay inside the error body (error.details[].retryDelay,
+    // e.g. "13s") rather than a Retry-After header, so this is checked as a fallback when the
+    // shared retry helper doesn't find a Retry-After header on the response.
+    private static TimeSpan? TryGetGeminiRetryDelayFromBody(string rawJson)
     {
-        var code = (int)statusCode;
-        return code == 408 || code == 429 || code >= 500;
-    }
-
-    private static string GetRetryReason(System.Net.HttpStatusCode statusCode)
-    {
-        return (int)statusCode switch
-        {
-            408 => "Request timed out",
-            429 => "Rate limited",
-            >= 500 => "Server busy",
-            _ => "Temporary error"
-        };
-    }
-
-    private static TimeSpan GetRetryDelay(HttpResponseMessage response, string rawJson, int attempt)
-    {
-        if (response.Headers.RetryAfter?.Delta is TimeSpan retryAfter)
-            return retryAfter;
-
         try
         {
             using var doc = JsonDocument.Parse(rawJson);
@@ -350,24 +299,7 @@ public abstract class BaseGeminiAIService : IAIService
         }
         catch { }
 
-        return RetryDelays[Math.Min(attempt, RetryDelays.Length - 1)];
-    }
-
-    private static async Task WaitBeforeRetryAsync(
-        TimeSpan delay,
-        int retryNumber,
-        IProgress<string>? status,
-        CancellationToken cancellationToken,
-        string reason)
-    {
-        var remaining = Math.Max(0, (int)Math.Ceiling(delay.TotalSeconds));
-        while (remaining > 0)
-        {
-            status?.Report($"{reason} — retrying in {remaining}s ({retryNumber}/{MaxRetries})");
-            await Task.Delay(TimeSpan.FromSeconds(1), cancellationToken);
-            remaining--;
-        }
-        status?.Report($"Retrying now ({retryNumber}/{MaxRetries})...");
+        return null;
     }
 
     public virtual void Dispose() => HttpClient.Dispose();

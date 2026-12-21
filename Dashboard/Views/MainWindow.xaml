@@ -1,4 +1,4 @@
-﻿<Window x:Class="Dashboard.Views.MainWindow"
+<Window x:Class="Dashboard.Views.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:views="clr-namespace:Dashboard.Views"
@@ -7,42 +7,6 @@
         Background="{StaticResource SurfaceDarker}">
 
     <Window.Resources>
-        <Style x:Key="PauseToggleStyle" TargetType="ToggleButton">
-            <Setter Property="Height" Value="28"/>
-            <Setter Property="Padding" Value="10,0"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="FontSize" Value="12"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Foreground" Value="#34D399"/>
-            <Setter Property="Background" Value="#064E3B"/>
-            <Setter Property="BorderBrush" Value="#10B981"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="ToggleButton">
-                        <Border x:Name="Bd"
-                                Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="4"
-                                Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsChecked" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#451A03"/>
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="#F59E0B"/>
-                                <Setter Property="Foreground" Value="#FCD34D"/>
-                            </Trigger>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="Opacity" Value="0.88"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
         <Style x:Key="WorkspaceTabItemStyle" TargetType="ListBoxItem">
             <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
             <Setter Property="Background" Value="Transparent"/>
@@ -124,14 +88,6 @@
                         Cursor="Hand"
                         Click="BtnDeleteWorkspace_Click"/>
 
-                <ToggleButton DockPanel.Dock="Right"
-                              Content="{Binding SelectedWorkspace.PauseButtonLabel}"
-                              IsChecked="{Binding SelectedWorkspace.IsPaused, Mode=TwoWay}"
-                              Style="{StaticResource PauseToggleStyle}"
-                              Margin="8,0,0,8"
-                              VerticalAlignment="Center"
-                              ToolTip="Pause or resume the selected workspace (saved to workspace config)"/>
-
                 <ListBox ItemsSource="{Binding Workspaces}"
                          SelectedItem="{Binding SelectedWorkspace, Mode=TwoWay}"
                          Background="Transparent"
@@ -171,7 +127,7 @@
     </StackPanel>
 
     <!-- EASTER EGG OVERLAY (Hidden by default) -->
-    <Grid x:Name="EasterEggOverlay" Background="#F0000000" Visibility="Collapsed">
+    <Grid x:Name="EasterEggOverlay" Background="#F0000000" Visibility="Collapsed" MouseMove="EasterEggOverlay_MouseMove">
         <!-- Canvas for Fireworks Particle System -->
         <Canvas x:Name="FireworksCanvas" Background="Transparent" /> <!-- RenderOptions.EdgeMode="Aliased" IsHitTestVisible="False" /> -->
         
@@ -180,8 +136,8 @@
             <StackPanel x:Name="CreditsStack" Width="400" Canvas.Left="200" Canvas.Top="600">
                 <TextBlock Text="SPECIAL CREDITS" FontSize="36" FontWeight="Bold" Foreground="Gold" HorizontalAlignment="Center" Margin="0,0,0,50"/>
                 
-                <TextBlock Text="Lab Rat in Chief" FontSize="18" Foreground="Gray" HorizontalAlignment="Center"/>
-                <TextBlock Text="Charlie Hurley" FontSize="24" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" Margin="0,5,0,30"/>
+                <TextBlock Text="Lead Architect/Developer" FontSize="18" Foreground="Gray" HorizontalAlignment="Center"/>
+                <TextBlock Text="Charlie (Gold Package) Hurley" FontSize="24" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" Margin="0,5,0,30"/>
 
                 <TextBlock Text="BOSS/Accountant" FontSize="18" Foreground="Gray" HorizontalAlignment="Center"/>
                 <TextBlock Text="Jennifer Hurley" FontSize="24" FontWeight="Bold" Foreground="White" HorizontalAlignment="Center" Margin="0,5,0,30"/>
@@ -205,19 +161,27 @@
 
         <!-- Close Button -->
         <!-- <Button Content="Exit" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="20" Background="#33FFFFFF" Foreground="White" BorderBrush="White" Click="CloseEasterEgg_Click"/> -->
-        <Button Content="Exit Show" 
-                HorizontalAlignment="Right" 
-                VerticalAlignment="Top" 
-                Margin="30" 
-                Padding="15,8"
-                FontSize="14"
-                FontWeight="Bold"
-                Background="#CCFF3333" 
-                Foreground="White" 
-                BorderBrush="White" 
-                Cursor="Hand"
-                Click="CloseEasterEgg_Click"/>
+<Button Content="Exit Show" 
+        HorizontalAlignment="Right" 
+        VerticalAlignment="Top" 
+        Margin="30" 
+        Padding="15,8"
+        FontSize="14"
+        FontWeight="Bold"
+        Background="#CCFF3333" 
+        Foreground="White" 
+        BorderBrush="White" 
+        Cursor="Hand"
+        Click="CloseEasterEgg_Click"/>
 
     </Grid>
 </Grid>
+
+
+
+
 </Window>
+
+
+
+

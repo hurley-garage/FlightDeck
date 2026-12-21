@@ -12,42 +12,6 @@
     <UserControl.Resources>
         <BooleanToVisibilityConverter x:Key="BoolToVis"/>
 
-        <Style x:Key="PauseToggleStyle" TargetType="ToggleButton">
-            <Setter Property="Height" Value="28"/>
-            <Setter Property="Padding" Value="10,0"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="FontSize" Value="12"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Foreground" Value="#34D399"/>
-            <Setter Property="Background" Value="#064E3B"/>
-            <Setter Property="BorderBrush" Value="#10B981"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="ToggleButton">
-                        <Border x:Name="Bd"
-                                Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="4"
-                                Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsChecked" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#451A03"/>
-                                <Setter TargetName="Bd" Property="BorderBrush" Value="#F59E0B"/>
-                                <Setter Property="Foreground" Value="#FCD34D"/>
-                            </Trigger>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="Opacity" Value="0.88"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
         <Style x:Key="BubbleContainerStyle" TargetType="Border">
             <Setter Property="CornerRadius" Value="10"/>
             <Setter Property="Padding" Value="14,10"/>
@@ -237,12 +201,6 @@
                     <TextBlock Text="Model:" Foreground="{StaticResource TextMuted}" VerticalAlignment="Center" Margin="0,0,6,0" FontSize="12"/>
                     <ComboBox ItemsSource="{Binding AvailableModels}" SelectedItem="{Binding SelectedModel, Mode=TwoWay}"
                               Width="180" Height="28" Style="{StaticResource DarkComboBoxStyle}" ItemContainerStyle="{StaticResource DarkComboBoxItemStyle}"/>
-
-                    <ToggleButton Content="{Binding PauseButtonLabel}"
-                                  IsChecked="{Binding IsPaused, Mode=TwoWay}"
-                                  Style="{StaticResource PauseToggleStyle}"
-                                  Margin="6,0,0,0"
-                                  ToolTip="Pause or resume this agent (saved to agent config)"/>
                     
                     <Button Content="Clear" Width="54" Height="28" Margin="6,0,0,0" Background="{StaticResource SurfaceDark}" Foreground="{StaticResource TextMuted}" BorderBrush="{StaticResource BorderDark}" Cursor="Hand" Click="OnClearClick"/>
                     
@@ -266,50 +224,13 @@
         </Border>
 
         <!-- Main Chat Transcript -->
-        <ListBox x:Name="MessagesList" Grid.Row="3" ItemsSource="{Binding Messages}" HorizontalContentAlignment="Stretch"
-                 ScrollViewer.HorizontalScrollBarVisibility="Disabled" Background="{StaticResource InputBg}" BorderBrush="{StaticResource BorderDark}" BorderThickness="1" Padding="8" Margin="0,0,0,8">
-            <ListBox.ItemContainerStyle>
-                <Style TargetType="ListBoxItem">
-                    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
-                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
-                    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem"><ContentPresenter/></ControlTemplate></Setter.Value></Setter>
-                </Style>
-            </ListBox.ItemContainerStyle>
-            <ListBox.ItemTemplate>
-                <DataTemplate>
-                    <Border Style="{StaticResource BubbleContainerStyle}">
-                        <StackPanel>
-                            <TextBlock Text="{Binding Role}" FontWeight="Bold" FontSize="11" Foreground="{StaticResource TextMuted}"/>
-
-                            <Border Background="{StaticResource BgDark}" BorderBrush="{StaticResource BorderDark}" BorderThickness="1" CornerRadius="8" Padding="8,4" Margin="0,6,0,6" HorizontalAlignment="Left" Visibility="{Binding IsThinking, Converter={StaticResource BoolToVis}}">
-                                <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="●" Foreground="{StaticResource AccentBlue}" FontSize="10" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                                    <TextBlock Text="{Binding ThinkingStatus}" Foreground="{StaticResource TextPrimary}" FontSize="11" FontWeight="SemiBold" VerticalAlignment="Center"/>
-                                </StackPanel>
-                            </Border>
-
-                            <ItemsControl ItemsSource="{Binding Attachments}" Margin="0,4,0,4">
-                                <ItemsControl.ItemsPanel>
-                                    <ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate>
-                                </ItemsControl.ItemsPanel>
-                                <ItemsControl.ItemTemplate>
-                                    <DataTemplate>
-                                        <Border Background="#1E293B" BorderBrush="#334155" BorderThickness="1" CornerRadius="6" Padding="6,4" Margin="0,0,6,6">
-                                            <StackPanel Orientation="Horizontal">
-                                                <Image Source="{Binding PreviewThumbnail}" Width="20" Height="20" Margin="0,0,6,0" Visibility="{Binding IsImage, Converter={StaticResource BoolToVis}}"/>
-                                                <TextBlock Text="{Binding DisplayName}" Foreground="#94A3B8" FontSize="11" VerticalAlignment="Center"/>
-                                            </StackPanel>
-                                        </Border>
-                                    </DataTemplate>
-                                </ItemsControl.ItemTemplate>
-                            </ItemsControl>
-
-                            <TextBlock Text="{Binding Text}" TextWrapping="Wrap" Margin="0,4,0,0" FontSize="13" Foreground="{StaticResource TextPrimary}"/>
-                        </StackPanel>
-                    </Border>
-                </DataTemplate>
-            </ListBox.ItemTemplate>
-        </ListBox>
+        <RichTextBox x:Name="MessagesList" Grid.Row="3"
+                     IsReadOnly="True" IsReadOnlyCaretVisible="False"
+                     VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                     Background="{StaticResource InputBg}" BorderBrush="{StaticResource BorderDark}" BorderThickness="1"
+                     Padding="8" Margin="0,0,0,8">
+            <FlowDocument PagePadding="0"/>
+        </RichTextBox>
 
         <!-- Main Attachment Shelf -->
         <ItemsControl Grid.Row="4" ItemsSource="{Binding PendingAttachments}" Margin="0,0,0,6">
@@ -404,26 +325,13 @@
                 </DockPanel>
 
                 <!-- Backchannel Transcript -->
-                <ListBox x:Name="BackchannelList" Grid.Row="1" ItemsSource="{Binding BackchannelMessages}" HorizontalContentAlignment="Stretch"
-                         ScrollViewer.HorizontalScrollBarVisibility="Disabled" Background="#111827" BorderBrush="#374151" BorderThickness="1" Padding="6" Margin="0,0,0,6">
-                    <ListBox.ItemContainerStyle>
-                        <Style TargetType="ListBoxItem">
-                            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
-                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
-                            <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ListBoxItem"><ContentPresenter/></ControlTemplate></Setter.Value></Setter>
-                        </Style>
-                    </ListBox.ItemContainerStyle>
-                    <ListBox.ItemTemplate>
-                        <DataTemplate>
-                            <Border Style="{StaticResource BubbleContainerStyle}">
-                                <StackPanel>
-                                    <TextBlock Text="{Binding Role}" FontWeight="Bold" FontSize="10" Foreground="{StaticResource TextMuted}"/>
-                                    <TextBlock Text="{Binding Text}" TextWrapping="Wrap" Margin="0,2,0,0" FontSize="12" FontFamily="Consolas" Foreground="#E5E7EB"/>
-                                </StackPanel>
-                            </Border>
-                        </DataTemplate>
-                    </ListBox.ItemTemplate>
-                </ListBox>
+                <RichTextBox x:Name="BackchannelList" Grid.Row="1"
+                             IsReadOnly="True" IsReadOnlyCaretVisible="False"
+                             VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                             Background="#111827" BorderBrush="#374151" BorderThickness="1"
+                             Padding="6" Margin="0,0,0,6">
+                    <FlowDocument PagePadding="0"/>
+                </RichTextBox>
 
                 <!-- Backchannel Pending Attachments -->
                 <ItemsControl Grid.Row="2" ItemsSource="{Binding PendingBackchannelAttachments}" Margin="0,0,0,4">
