@@ -4,5 +4,6 @@
     "TARS2",
     "Spock2",
     "Scotty2"
-  ]
+  ],
+  "IsPaused": false
 }
