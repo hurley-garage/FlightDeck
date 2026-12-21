@@ -6,8 +6,9 @@
     "CurrentArtifact": "",
     "ActiveDirectory": "Brain/Experiments/EXP_CuriosityRemains_Book/EXP_CuriosityRemains_Book_STEP_1_Review"
   },
-  "ActiveAIServiceProvider": "VertexAi",
+  "ActiveAIServiceProvider": "ChatGPT",
   "ActiveStorageProvider": "Local",
+  "IsPaused": true,
   "VertexAi": {
     "ProjectId": "AQAAANCMnd8BFdERjHoAwE/Cl\u002BsBAAAAoR5P6nIhsUqiGhSuKXnZJgAAAAACAAAAAAAQZgAAAAEAACAAAACowGMXLkKBIxIHejY3\u002BLlOeE0dHiNY/gu2T\u002BATuqz4lwAAAAAOgAAAAAIAACAAAABPcnbomKSfw/0VkJMrKUxLbr6gKWLA9bZkyzK4mgcOTyAAAAAguRXo0WQQbbhx4jTFt3dFut2ia9TKSdE7b1t9mGl7GEAAAACg/f7dU16o2lGQ7GmFLF1LPQigEXozbMFBlI7pXwF13Je6o7vsozVuKTHxNx7ACfgX\u002BC3IDeHNnHrvPeD9t81s",
     "Location": "us-central1",
@@ -45,7 +46,7 @@
     ]
   },
   "ChatGPT": {
-    "ApiKey": "AQAAANCMnd8BFdERjHoAwE/Cl\u002BsBAAAAoR5P6nIhsUqiGhSuKXnZJgAAAAACAAAAAAAQZgAAAAEAACAAAAAkARSVg2yqgMUp46fN/9nEPxYaeZabaaWRwqQsAK15WwAAAAAOgAAAAAIAACAAAAAirPoF70I\u002BWYWUWdumy2jkycg0/owQK\u002B9JipY8USGKObAAAADLGqZm71Xrt3rmKwrW7LsgJ/VxsjWrhhQm52ooYBWI\u002BJjprH8ga\u002BeJQV27oYRQLLHrQejfkh063viAKNMSUT1yLP/jL5LMDmPRU9kapvnMzxxD97CyTutK7eONNY8/k1MI5e0bnx7N7gg9eMmpmv1ehYtiexrSTThzpqiNK0ie6ZUpUBwXFn2DbbXfqod\u002BVu5oLB0ea5jQif3BiBVuC0ILSiz8s/tCEFenEyDKAHNfGkAAAACOy5F3lAhAtqJigdhmSXILvObLx2dJjDYULd9y5I/hT/3CPG4erB75sCPS7boz9vObarJEgRok9MdVGqA6SL1O",
+    "ApiKey": "AQAAANCMnd8BFdERjHoAwE/Cl\u002BsBAAAAfxwz\u002BaOyA0KnlHjApKFc7QAAAAACAAAAAAAQZgAAAAEAACAAAAA9OxdbfjOustNov4NBJ7hD/wr9ecVqlRKGpF3E/8nsKQAAAAAOgAAAAAIAACAAAADZRGBHWh1eoACfcrtxwwp0ey/86mPyb6voq85I6SpH47AAAAA8wSRFvN\u002BAmdy6s\u002BP9oSQOR2pL5/Oz9piyIPS5i\u002BoPNZEae\u002BXgsziQeyIz05TFD3Zhdb6Za8vnFw8rgRtsfnkcYWz9DUde8rE5SuwvKkyk\u002BciDm5hjxMK1igQztTL1ljav1c8Bqqj5D1PTvmMOOuuIPC7YmsZxuEvLNsIDwMaQ96amZxEHgOqrk4GFWZEfTWFFxmiWG5cobm26LHttdygwN7/6D13uCkLaouz2Q1u/akAAAABU1RGG6lbyTYrww6BzW5Wud9Ezc0cv6cRnQhSx/Bh\u002BGI6AI\u002B9sXDZN5VDh8UBwK88P\u002BycvGZgFcS\u002BK1s5cJ\u002Bvx",
     "SelectedModel": "gpt-5.6-luna",
     "Models": [
       "gpt-5.6-luna",
