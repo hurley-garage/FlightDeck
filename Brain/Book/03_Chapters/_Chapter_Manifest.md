@@ -6,6 +6,5 @@ One chapter file path per line, in the order they should be reviewed. The Book R
 
 To add a chapter to the pipeline, add its full absolute path as a new line below   no code or job-sheet changes are needed.
 
-C:/Users/Charlie Hurley/Documents/LP/Brain/Book/03_Chapters/Chapter_01_The_Spark.md
-C:/Users/Charlie Hurley/Documents/LP/Brain/Book/03_Chapters/Chapter_12_AI_Collaboration.md
-C:/Users/Charlie Hurley/Documents/LP/Brain/Book/03_Chapters/Chapter_13_TruthEngine.md
+{RootDir}/Brain/Book/03_Chapters/Chapter_01_The_Spark.md
+

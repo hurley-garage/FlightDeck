@@ -114,7 +114,7 @@ public sealed class AgentResponseProtocolHandler
             var contentStart = appendToMatch.Index + appendToMatch.Length;
 
             Match? nextMarkerMatch = null;
-            foreach (Match candidate in Regex.Matches(rawText[contentStart..], @"\[APPEND_TO\]:|\[REQUEST_FILE\]:|\[/APPEND_TO\]|[COMMAND]", RegexOptions.IgnoreCase))
+            foreach (Match candidate in Regex.Matches(rawText[contentStart..], @"\[APPEND_TO\]:|\[REQUEST_FILE\]:|\[/APPEND_TO\]|\[COMMAND\]", RegexOptions.IgnoreCase))
             {
                 if (!candidate.Value.Equals("[COMMAND]", StringComparison.OrdinalIgnoreCase))
                 {
