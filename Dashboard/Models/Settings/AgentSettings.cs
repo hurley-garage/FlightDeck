@@ -8,6 +8,8 @@ public class AgentSettings
 
     public string ActiveAIServiceProvider { get; set; } = "VertexAi";
     public string ActiveStorageProvider { get; set; } = "Local";
+    public bool IsPaused { get; set; } = true;
+
 
     public VertexAiServiceSettings VertexAi { get; set; } = new();
     public EnterpriseAIServiceSettings EnterpriseAi { get; set; } = new();
