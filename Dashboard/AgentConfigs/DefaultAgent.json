@@ -2,7 +2,7 @@
   "ActiveStorageProvider": "Local",
   "ActiveAIServiceProvider": "VertexAi",
   "VertexAi": {
-    "ProjectId": "project-69855c98-9bd6-43cb-a66",
+    "ProjectId": "",
     "Location": "us-central1",
     "SelectedModel": "gemini-2.5-flash",
     "Models": [
