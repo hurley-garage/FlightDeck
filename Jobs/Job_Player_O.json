@@ -1,0 +1,10 @@
+{
+  "protocol": "vertex-agent-backchannel-v1",
+  "workflow": "TicTacToe4x4",
+  "role": "Player_O",
+  "command": "do_job",
+  "routeto": "Manager",
+  "jobSheet": "Job_TicTacToe_Host.json",
+  "tag": "EVAL_MOVE_O",
+  "prompt": "You are Player O (Spock) playing 4x4 Tic-Tac-Toe against TARS (Player X). 4-in-a-row wins.\n\nReview the board the Manager most recently posted. Pick an open square (1-16) that is NOT already marked.\nOutput your move as: MOVE: <number>\nFollow with a 1-sentence rationale.\nThen hand off to the referee with a [COMMAND] block: {\"command\": \"chat_request\", \"routeto\": \"Manager\", \"payload\": {\"message\": \"MOVE: <number> RATIONALE: <text>\"}}"
+}

@@ -1,0 +1,13 @@
+[
+{
+  "command": "stage_artifact",
+  "routeto": "Game Host",
+  "payload": { "path": "Jobs/Job_TicTacToe_Host.json" }
+},
+{
+  "command": "do_job",
+  "routeto": "Game Host",
+  "jobSheet": "Job_TicTacToe_Host.json",
+  "tag": "INIT"
+}
+]

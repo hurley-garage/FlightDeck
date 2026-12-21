@@ -1,0 +1,13 @@
+bin/
+obj/
+.vs/
+.vscode/
+*.user
+*.suo
+*.bak
+Agentlogs/
+client_secret.json
+appsettings.json
+*.zip
+.DS_Store
+Thumbs.db
