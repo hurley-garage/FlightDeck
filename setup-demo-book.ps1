@@ -8,6 +8,18 @@ $rootDir = Get-Location
 $chaptersDir = Join-Path $rootDir "Brain\Book\03_Chapters"
 New-Item -ItemType Directory -Force -Path $chaptersDir | Out-Null
 
+$manifestContent = @"
+# Chapter Manifest
+
+One chapter file path per line, in the order they should be reviewed. The Book Reviewer (TARS) reads this file first, then requests each chapter one at a time, top to bottom.
+
+**Paths here must be full absolute paths (e.g. `C:/Users/Charlie Hurley/Documents/LP/Brain/Book/03_Chapters/Chapter_01_The_Spark.md`), not root-relative ones.** This is a workaround for a real bug: when TARS echoes a requested path back in a `[REQUEST_FILE]` line, the engine checks `File.Exists()` on that exact path with no resolution against the LP root   a root-relative path silently fails that check (no warning logged) and the turn just stalls with no reply ever sent. An absolute path always resolves correctly regardless of the app's working directory. See `Fix_Backlog.md` for the full writeup.
+
+To add a chapter to the pipeline, add its full absolute path as a new line below   no code or job-sheet changes are needed.
+
+{RootDir}/Brain/Book/03_Chapters/Chapter_01_The_Spark.md
+"@
+
 $bookFiles = @(
     @{
         Name    = "Chapter_01_The_Spark.md"
@@ -23,7 +35,7 @@ $bookFiles = @(
     },
     @{
         Name    = "_Chapter_Manifest.md"
-        Content = "# Chapter Manifest`r`n`r`n- Chapter_01_The_Spark.md`r`n- Chapter_12_AI_Collaboration.md`r`n- Chapter_13_TruthEngine.md`r`n"
+        Content = $manifestContent
     }
 )
 
@@ -41,36 +53,3 @@ foreach ($file in $bookFiles) {
 $expDir = Join-Path $rootDir "Brain\Experiments\EXP_CuriosityRemains_Book"
 $step1Dir = Join-Path $expDir "EXP_CuriosityRemains_Book_STEP_1_Review"
 New-Item -ItemType Directory -Force -Path $step1Dir | Out-Null
-
-$expFiles = @(
-    @{
-        Dir     = $expDir
-        Name    = "_Chapter_Manifest.md"
-        Content = "# Chapter Manifest`r`n`r`n- Chapter_01_The_Spark.md`r`n- Chapter_12_AI_Collaboration.md`r`n- Chapter_13_TruthEngine.md`r`n"
-    },
-    @{
-        Dir     = $step1Dir
-        Name    = "TARS_BookReviewer_Review.md"
-        Content = "# TARS Book Reviewer Review`r`n"
-    },
-    @{
-        Dir     = $step1Dir
-        Name    = "TARS_BookReviewer_Observation.md"
-        Content = "# TARS Book Reviewer Observation`r`n"
-    },
-    @{
-        Dir     = $step1Dir
-        Name    = "Spock_ReviewValidator_Validation.md"
-        Content = "# Spock Review Validator Validation`r`n"
-    }
-)
-
-foreach ($file in $expFiles) {
-    $path = Join-Path $file.Dir $file.Name
-    if (-not (Test-Path $path)) {
-        Set-Content -Path $path -Value $file.Content -Encoding UTF8
-        Write-Host "Created: $path"
-    } else {
-        Write-Host "Already exists (skipped): $path"
-    }
-}
