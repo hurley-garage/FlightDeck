@@ -1,0 +1,12 @@
+{
+  "protocol": "vertex-agent-backchannel-v1",
+  "workflow": "SDLC_V1_Standup",
+  "active_roles": {
+    "Worker": "TARS2"
+  },
+  "reserved_for_later_passes": {
+    "Tester": "Spock2",
+    "Observer": "Scotty2",
+    "Auditor": "Wolff"
+  }
+}

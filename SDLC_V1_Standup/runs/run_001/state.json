@@ -1,0 +1,8 @@
+{
+  "job_id": "SDLC-001",
+  "stage": "INIT",
+  "turn_seq": 0,
+  "expected_next_role": "Worker",
+  "terminal_reason": null,
+  "hangnails": []
+}

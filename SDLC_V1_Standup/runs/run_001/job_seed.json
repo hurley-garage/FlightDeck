@@ -1,0 +1,8 @@
+{
+  "job_id": "SDLC-001",
+  "mode": "single_bug_fix",
+  "target": "Fix the Dashboard pause/active button state behavior so pausing and resuming work predictably without stray errors or missed UI state updates.",
+  "scope_rule": "Inspect only the files directly responsible for the pause/active toggle. Propose a minimal diff and a 3-step manual verification check. Do NOT modify files directly until Doc approves.",
+  "stop_condition": "Return root cause + minimal proposed diff + verification check to Doc and STOP.",
+  "allow_handoff_on_end": false
+}

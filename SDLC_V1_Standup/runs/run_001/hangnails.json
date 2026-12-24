@@ -1,0 +1,32 @@
+﻿[
+    {
+        "name":  "forced_startup_preamble",
+        "id":  "hangnail_01",
+        "note":  "Legacy ActiveDirectory still injected as EXP_CuriosityRemains_Book on session start."
+    },
+    {
+        "name":  "empty_payload_on_chat_request",
+        "id":  "hangnail_02",
+        "note":  "[NonEmptyPayload] Empty payload for command \u0027chat_request\u0027 fired in backchannel."
+    },
+    {
+        "name":  "manifest_error_loop",
+        "id":  "hangnail_03",
+        "note":  "Generic \u0027Check the exact filename against the manifest\u0027 error caused agent to loop guessing manifest.json."
+    },
+    {
+        "name":  "plain_text_bounce",
+        "id":  "hangnail_04",
+        "note":  "Plain-text replies without a recognized action marker were bounced back by the harness."
+    },
+    {
+        "name":  "legacy_active_directory_leak",
+        "id":  "hangnail_05",
+        "note":  "[APPEND_TO] resolved relative paths inside the legacy Book Review folder instead of SDLC_V1_Standup."
+    },
+    {
+        "name":  "append_loop_continuation_prompt",
+        "id":  "hangnail_06",
+        "note":  "Harness auto-replied \u0027Continue to your next action per the protocol.\u0027 after saves, fighting clean stops."
+    }
+]
