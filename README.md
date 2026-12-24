@@ -14,11 +14,11 @@ Each AI specialist operates through its own human-facing workspace. An independe
 
 The system brings together:
 
-- **Human Control Plane** — Workspaces and specialist chat windows where people steer work, attach files, monitor activity, and control pauses.
-- **Backchannel (Raw IO Bus)** — The agent-to-agent communication layer. The project architecture describes routing, state synchronization, auto-pauses, and telemetry logging here.
-- **Specialist Agents** — Configurable AI participants that can take on different responsibilities within a workflow.
-- **Multi-Provider Rails** — Provider and model settings are configured for each specialist, rather than treating the whole workspace as one model conversation.
-- **Workspace and File Outputs** — Work products can include Markdown, code, state, and append logs.
+* **Human Control Plane** — Workspaces and specialist chat windows where people steer work, attach files, monitor activity, and control pauses.
+* **Backchannel (Raw IO Bus)** — The agent-to-agent communication layer. The project architecture describes routing, state synchronization, auto-pauses, and telemetry logging here.
+* **Specialist Agents** — Configurable AI participants that can take on different responsibilities within a workflow.
+* **Multi-Provider Rails** — Provider and model settings are configured for each specialist, rather than treating the whole workspace as one model conversation.
+* **Workspace and File Outputs** — Work products can include Markdown, code, state, and append logs.
 
 The central idea is that agents can collaborate through a shared, inspectable process while a human remains able to direct and observe the work.
 
@@ -63,16 +63,16 @@ The diagram is conceptual: the actual agents, provider options, workflow instruc
 
 ## Prerequisites
 
-- **Git for Windows** (`git` available on `PATH`)
-- **.NET 8 SDK** (verified on `8.0.424`)
-- API access and credentials for the model provider(s) you configure
+* **Git for Windows** (`git` available on `PATH`)
+* **.NET 10 SDK** (verified on `10.0.405`; `Dashboard` targets `net10.0-windows`)
+* API access and credentials for the model provider(s) you configure
 
 ## Quick Start
 
 1. **Clone the repository:**
 
    ```powershell
-   git clone https://github.com/hurley-garage/FlightDeck
+   git clone https://github.com/hurley-garage/FlightDeck.git
    cd FlightDeck
    ```
 
@@ -90,6 +90,7 @@ The diagram is conceptual: the actual agents, provider options, workflow instruc
 
    ```powershell
    cd Dashboard
+   dotnet restore
    dotnet build
    dotnet run
    ```
@@ -98,8 +99,8 @@ The diagram is conceptual: the actual agents, provider options, workflow instruc
 
 When the Command Deck opens, two workspaces are preconfigured in `appsettings.json`. Both workspaces and their individual agents start **Paused** so nothing runs before you configure and activate them.
 
-- **BookReview** — Multi-agent book-review workflow with `TARS`, `Spock`, `Scotty`, and `ChristianWolff`.
-- **LPFastFix** — Living-process / fast-fix workflow with `TARS2`, `Spock2`, and `Scotty2`.
+* **BookReview** — Multi-agent book-review workflow with `TARS`, `Spock`, `Scotty`, and `ChristianWolff`.
+* **LPFastFix** — Living-process / fast-fix workflow with `TARS2`, `Spock2`, and `Scotty2`.
 
 These are example configurations. Each specialist has its own provider, API-key, and model settings.
 
@@ -126,7 +127,9 @@ FlightDeck ships with the two preconfigured workspaces described above. To run a
 ### Step 3: Clear Logs & Restart for a Fresh Start
 
 1. Close the running **Dashboard** window (or press `Ctrl + C` in the terminal running `dotnet run`).
+
 2. Delete any old log files inside `Dashboard\Agentlogs` (keep the folder itself). Output directories and files are created automatically at runtime when the demo runs.
+
 3. From the `Dashboard` directory, start the app again:
 
    ```powershell
@@ -155,20 +158,20 @@ There are two handoff jobs inside the `Jobs` folder: the **Manager** job and the
 
 ### Quick Controls
 
-- **Gear Icon** — Opens the specialist's Provider, API key, and Model settings.
-- **Paused / Active (specialist)** — Yellow `Paused` holds that agent; green `Active` allows it to run.
-- **Paused / Active (workspace)** — Controls whether the workspace can process work.
-- **`+` (Input Bar)** — Attach files to your prompt.
-- **Stop** — Interrupts the current active turn.
-- **Clear** — Clears the current specialist's window without deleting the workspace.
-- **Backchannel Monitor** — Expands the raw activity feed beneath the Command Deck.
+* **Gear Icon** — Opens the specialist's Provider, API key, and Model settings.
+* **Paused / Active (specialist)** — Yellow `Paused` holds that agent; green `Active` allows it to run.
+* **Paused / Active (workspace)** — Controls whether the workspace can process work.
+* **`+` (Input Bar)** — Attach files to your prompt.
+* **Stop** — Interrupts the current active turn.
+* **Clear** — Clears the current specialist's window without deleting the workspace.
+* **Backchannel Monitor** — Expands the raw activity feed beneath the Command Deck.
 
 ## Troubleshooting Notes
 
-- **An agent does not respond:** Check that the specialist has valid provider credentials and a selected model, that the specialist is **Active**, and that the workspace is **Active**.
-- **A provider request fails:** Recheck the selected provider, API key, and model in that specialist's gear/configuration panel.
-- **A demo is missing its book inputs:** Run `.\setup-demo-book.ps1` from the repository root.
-- **You need to inspect agent activity:** Expand **Backchannel Monitor** and check the files in `Dashboard\Agentlogs`.
+* **An agent does not respond:** Check that the specialist has valid provider credentials and a selected model, that the specialist is **Active**, and that the workspace is **Active**.
+* **A provider request fails:** Recheck the selected provider, API key, and model in that specialist's gear/configuration panel.
+* **A demo is missing its book inputs:** Run `.\setup-demo-book.ps1` from the repository root.
+* **You need to inspect agent activity:** Expand **Backchannel Monitor** and check the files in `Dashboard\Agentlogs`.
 
 These checks cover the configuration and controls documented above; provider-specific errors may require checking that provider's account, credentials, and service status.
 
@@ -176,8 +179,8 @@ These checks cover the configuration and controls documented above; provider-spe
 
 FlightDeck is one part of the Hurley Garage body of work. The website provides the wider context and project story; this repository is where you can inspect the code, configure the application, and run the included workflows.
 
-- [Hurley Garage — FlightDeck overview and architecture](https://gleeful-frangipane-5af2a5.netlify.app/)
-- [FlightDeck source repository](https://github.com/hurley-garage/FlightDeck)
+* [Hurley Garage — FlightDeck overview and architecture](https://gleeful-frangipane-5af2a5.netlify.app/)
+* [FlightDeck source repository](https://github.com/hurley-garage/FlightDeck)
 
 ## Status
 
