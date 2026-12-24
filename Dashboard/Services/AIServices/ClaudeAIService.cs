@@ -4,6 +4,7 @@ using System.Text;
 using System.Text.Json;
 using Dashboard.Models;
 using Dashboard.Models.Settings;
+using Dashboard.Services.Configuration;
 
 namespace Dashboard.Services.AIServices;
 
@@ -25,7 +26,7 @@ public sealed class ClaudeAIService : IAIService
 
     public ClaudeAIService(AgentSettings settings)
     {
-        _apiKey = settings.Claude.ApiKey?.Trim() ?? string.Empty;
+        _apiKey = DpapiHelper.DecryptOrLegacy(settings.Claude.ApiKey ?? string.Empty).Trim();
         _model = settings.Claude.SelectedModel?.Trim() ?? "claude-sonnet-5";
         _httpClient = new HttpClient
         {
@@ -123,16 +124,18 @@ public sealed class ClaudeAIService : IAIService
             ["messages"] = messages
         };
 
-        using var request = CreateRequest(HttpMethod.Post, MessagesUrl);
-        request.Content = new StringContent(
-            JsonSerializer.Serialize(requestBody),
-            Encoding.UTF8,
-            "application/json");
+        var requestJson = JsonSerializer.Serialize(requestBody);
 
-        using var response = await _httpClient.SendAsync(
-            request,
-            HttpCompletionOption.ResponseContentRead,
-            cancellationToken);
+        using var response = await AIRetryHelper.SendWithRetryAsync(
+            _httpClient,
+            ct =>
+            {
+                var request = CreateRequest(HttpMethod.Post, MessagesUrl);
+                request.Content = new StringContent(requestJson, Encoding.UTF8, "application/json");
+                return Task.FromResult(request);
+            },
+            cancellationToken,
+            status);
 
         var rawJson = await response.Content.ReadAsStringAsync(cancellationToken);
 

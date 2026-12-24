@@ -16,6 +16,11 @@ Current assignment (from `Jobs/TicTacToe_Roles.json`):
 
 ## Shared conventions (all roles)
 
+## Global Pathing, Tag, and Payload Conventions
+- Always use forward slashes (`/`) instead of backslashes (`\`) in paths, including when substituting tokens/tags such as `{RootDir}`. Do not mix `/` and `\` in the same path.
+- Never emit an empty `[COMMAND]` block or empty hand-off payload.
+- Always include required routing/command tags (such as `command`, `routeto`, `jobSheet`, and `tag` / `return_tag`) on every `do_job` hand-off.
+
 1. **One action per turn.** Every reply does exactly one of:
    - Post the current board and a turn prompt to whichever player is up next (Game Host only).
    - Submit a move (Player X / Player O only, and only when it's your turn).
@@ -117,6 +122,8 @@ Turn 0 (opening): 1,2,3,4 / 5,6,7,8 / 9,10,11,12 / 13,14,15,16
        (same substitutions as above for the append line; the turn prompt uses the same format as step 1, swapping "Turn X" for "Turn O" or vice versa and routing to whichever player is up next).
 
 3. **Always include the full, current board in every turn prompt.** The player you're calling cannot see anything you don't put directly in that message — no board, no visibility.
+4. - **Win, or draw confirmed by the checks above (match over):** record the final updated board and the match result to `TicTacToe4x4/Game1_Board_State.md`, with no `[COMMAND]` attached:
+5.  **Win, or draw confirmed by the checks above (match over):** the game halts instantly without sending a final prompt to the remaining player
 
 ## Role: Player X / Player O
 
@@ -132,3 +139,13 @@ Turn 0 (opening): 1,2,3,4 / 5,6,7,8 / 9,10,11,12 / 13,14,15,16
    [/COMMAND]
    ```
 4. If the Game Host announces the match is over (a win or a draw), the match is complete — do not submit another move.
+5. Mandatory Pre-Move Review Rule
+Before wrapping your move in a [COMMAND] block, perform this quick validation check:
+
+Scan the current board string to list out every single square currently marked with an X or an O.
+
+Verify your chosen move number against your list of occupied squares.
+
+If the square is already taken, discard that choice immediately, pick a genuinely open number from the remaining open squares, and re-verify.
+
+Never output a move for a square that already contains an X or an O.

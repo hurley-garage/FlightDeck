@@ -2,6 +2,7 @@ using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Text.Json;
 using Dashboard.Models.Settings;
+using Dashboard.Services.Configuration;
 using Google.Apis.Auth.OAuth2;
 
 namespace Dashboard.Services.AIServices.Gemini;
@@ -17,7 +18,7 @@ public sealed class GeminiVertexAIService : BaseGeminiAIService
     public GeminiVertexAIService(VertexAiServiceSettings settings)
         : base(string.IsNullOrWhiteSpace(settings.SelectedModel) ? "gemini-2.5-flash" : settings.SelectedModel)
     {
-        _projectId = settings.ProjectId;
+        _projectId = DpapiHelper.DecryptOrLegacy(settings.ProjectId);
         _location = string.IsNullOrWhiteSpace(settings.Location) ? "us-central1" : settings.Location;
 
         _credential = GoogleCredential.GetApplicationDefault()
@@ -56,7 +57,8 @@ public sealed class GeminiVertexAIService : BaseGeminiAIService
             );
             request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
 
-            using var response = await HttpClient.SendAsync(request);
+            using var client = new HttpClient { Timeout = TimeSpan.FromSeconds(5) };
+            using var response = await client.SendAsync(request);
             if (!response.IsSuccessStatusCode) return new List<string>();
 
             var rawJson = await response.Content.ReadAsStringAsync();

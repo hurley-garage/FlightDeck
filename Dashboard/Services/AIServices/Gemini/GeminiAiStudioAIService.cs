@@ -1,6 +1,7 @@
 using System.Net.Http;
 using System.Text.Json;
 using Dashboard.Models.Settings;
+using Dashboard.Services.Configuration;
 
 namespace Dashboard.Services.AIServices.Gemini;
 
@@ -11,7 +12,7 @@ public sealed class GeminiAiStudioAIService : BaseGeminiAIService
     public GeminiAiStudioAIService(AgentSettings settings)
         : base(settings.AiStudio.SelectedModel?.Trim() ?? "gemini-2.5-flash")
     {
-        _apiKey = settings.AiStudio.ApiKey?.Trim() ?? string.Empty;
+        _apiKey = DpapiHelper.DecryptOrLegacy(settings.AiStudio.ApiKey ?? string.Empty).Trim();
     }
 
     public override string ProviderName => "Gemini AI Studio";

@@ -5,6 +5,7 @@ using System.Text;
 using System.Text.Json;
 using Dashboard.Models;
 using Dashboard.Models.Settings;
+using Dashboard.Services.Configuration;
 
 namespace Dashboard.Services.AIServices;
 
@@ -24,7 +25,7 @@ public sealed class ChatGPTAIService : IAIService
 
     public ChatGPTAIService(AgentSettings settings)
     {
-        _apiKey = settings.ChatGPT.ApiKey?.Trim() ?? string.Empty;
+        _apiKey = DpapiHelper.DecryptOrLegacy(settings.ChatGPT.ApiKey ?? string.Empty).Trim();
         _model = settings.ChatGPT.SelectedModel?.Trim() ?? "gpt-5.6-luna";
         _httpClient = new HttpClient();
         _httpClient.Timeout = TimeSpan.FromMinutes(10);
@@ -140,17 +141,21 @@ public sealed class ChatGPTAIService : IAIService
         if (!string.IsNullOrWhiteSpace(_previousResponseId))
             requestBody["previous_response_id"] = _previousResponseId!;
 
-        using var request = new HttpRequestMessage(HttpMethod.Post, ResponsesUrl);
-        request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", _apiKey);
-        request.Content = new StringContent(
-            JsonSerializer.Serialize(requestBody),
-            Encoding.UTF8,
-            "application/json");
+        var requestJson = JsonSerializer.Serialize(requestBody);
 
-        using var response = await _httpClient.SendAsync(
-            request,
-            HttpCompletionOption.ResponseContentRead,
-            cancellationToken);
+        using var response = await AIRetryHelper.SendWithRetryAsync(
+            _httpClient,
+            ct =>
+            {
+                var request = new HttpRequestMessage(HttpMethod.Post, ResponsesUrl)
+                {
+                    Content = new StringContent(requestJson, Encoding.UTF8, "application/json")
+                };
+                request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", _apiKey);
+                return Task.FromResult(request);
+            },
+            cancellationToken,
+            status);
 
         var rawJson = await response.Content.ReadAsStringAsync(cancellationToken);
 

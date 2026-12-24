@@ -156,6 +156,7 @@
                         <TextBlock Text="API Key:" Foreground="#D1D5DB" VerticalAlignment="Center" FontWeight="SemiBold"/>
                         <PasswordBox x:Name="TxtAiStudioKey" Grid.Column="1" Style="{StaticResource DarkPasswordBox}" PasswordChanged="TxtAiStudioKey_PasswordChanged" LostFocus="ConfigField_LostFocus"/>
                     </Grid>
+                    <TextBlock x:Name="TxtAiStudioKeyHint" Text="" Foreground="#9CA3AF" FontSize="10" Margin="110,-2,0,3"/>
                     <Grid Margin="0,3,0,3">
                         <Grid.ColumnDefinitions><ColumnDefinition Width="110"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                         <TextBlock Text="Model:" Foreground="#D1D5DB" VerticalAlignment="Center" FontWeight="SemiBold"/>
@@ -175,6 +176,7 @@
                         <TextBlock Text="API Key:" Foreground="#D1D5DB" VerticalAlignment="Center" FontWeight="SemiBold"/>
                         <PasswordBox x:Name="TxtEnterpriseKey" Grid.Column="1" Style="{StaticResource DarkPasswordBox}" PasswordChanged="TxtEnterpriseKey_PasswordChanged" LostFocus="ConfigField_LostFocus"/>
                     </Grid>
+                    <TextBlock x:Name="TxtEnterpriseKeyHint" Text="" Foreground="#9CA3AF" FontSize="10" Margin="110,-2,0,3"/>
                     <Grid Margin="0,3,0,3">
                         <Grid.ColumnDefinitions><ColumnDefinition Width="110"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                         <TextBlock Text="Model:" Foreground="#D1D5DB" VerticalAlignment="Center" FontWeight="SemiBold"/>
@@ -189,6 +191,7 @@
                         <TextBlock Text="OpenAI Key:" Foreground="#D1D5DB" VerticalAlignment="Center" FontWeight="SemiBold"/>
                         <PasswordBox x:Name="TxtChatGPTKey" Grid.Column="1" Style="{StaticResource DarkPasswordBox}" PasswordChanged="TxtChatGPTKey_PasswordChanged" LostFocus="ConfigField_LostFocus"/>
                     </Grid>
+                    <TextBlock x:Name="TxtChatGPTKeyHint" Text="" Foreground="#9CA3AF" FontSize="10" Margin="110,-2,0,3"/>
                     <Grid Margin="0,3,0,3">
                         <Grid.ColumnDefinitions><ColumnDefinition Width="110"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                         <TextBlock Text="Model:" Foreground="#D1D5DB" VerticalAlignment="Center" FontWeight="SemiBold"/>
@@ -203,6 +206,7 @@
                         <TextBlock Text="Anthropic Key:" Foreground="#D1D5DB" VerticalAlignment="Center" FontWeight="SemiBold"/>
                         <PasswordBox x:Name="TxtClaudeKey" Grid.Column="1" Style="{StaticResource DarkPasswordBox}" PasswordChanged="TxtClaudeKey_PasswordChanged" LostFocus="ConfigField_LostFocus"/>
                     </Grid>
+                    <TextBlock x:Name="TxtClaudeKeyHint" Text="" Foreground="#9CA3AF" FontSize="10" Margin="110,-2,0,3"/>
                     <Grid Margin="0,3,0,3">
                         <Grid.ColumnDefinitions><ColumnDefinition Width="110"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                         <TextBlock Text="Model:" Foreground="#D1D5DB" VerticalAlignment="Center" FontWeight="SemiBold"/>

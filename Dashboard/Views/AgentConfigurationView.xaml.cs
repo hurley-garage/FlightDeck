@@ -1,6 +1,7 @@
 using System.Windows;
 using System.Windows.Controls;
 using Dashboard.Models.Settings;
+using Dashboard.Services.Configuration;
 
 namespace Dashboard.Views;
 
@@ -58,15 +59,25 @@ public partial class AgentConfigurationView : UserControl
                 _ => 0
             };
 
-            TxtVertexProject.Text = s.VertexAi.ProjectId;
+            // Project ID isn't a secret - decrypt it (falls back to legacy plaintext
+            // automatically) so it's visible and editable like before.
+            TxtVertexProject.Text = DpapiHelper.DecryptOrLegacy(s.VertexAi.ProjectId);
             TxtVertexLocation.Text = s.VertexAi.Location;
-            TxtAiStudioKey.Password = s.AiStudio.ApiKey;
             TxtEnterpriseEndpoint.Text = string.IsNullOrWhiteSpace(s.EnterpriseAi.Endpoint)
                 ? EnterpriseAIServiceSettings.DefaultEndpoint
                 : s.EnterpriseAi.Endpoint;
-            TxtEnterpriseKey.Password = s.EnterpriseAi.ApiKey;
-            TxtChatGPTKey.Password = s.ChatGPT.ApiKey;
-            TxtClaudeKey.Password = s.Claude.ApiKey;
+
+            // API keys are never decrypted back into the UI. Boxes stay blank; a hint
+            // underneath says whether a key is already saved. Typing a new value replaces
+            // it; leaving the box blank keeps whatever's already saved.
+            TxtAiStudioKey.Password = string.Empty;
+            SetKeyHint(TxtAiStudioKeyHint, s.AiStudio.ApiKey);
+            TxtEnterpriseKey.Password = string.Empty;
+            SetKeyHint(TxtEnterpriseKeyHint, s.EnterpriseAi.ApiKey);
+            TxtChatGPTKey.Password = string.Empty;
+            SetKeyHint(TxtChatGPTKeyHint, s.ChatGPT.ApiKey);
+            TxtClaudeKey.Password = string.Empty;
+            SetKeyHint(TxtClaudeKeyHint, s.Claude.ApiKey);
 
             PopulateList(CmbVertexModel, s.VertexAi.Models, s.VertexAi.SelectedModel);
             PopulateList(CmbAiStudioModel, s.AiStudio.Models, s.AiStudio.SelectedModel);
@@ -80,6 +91,11 @@ public partial class AgentConfigurationView : UserControl
         {
             _isSyncing = false;
         }
+    }
+
+    private static void SetKeyHint(TextBlock hint, string? storedValue)
+    {
+        hint.Text = string.IsNullOrWhiteSpace(storedValue) ? "Not set" : "Saved ✓ — leave blank to keep";
     }
 
     private static void PopulateList(ComboBox combo, List<string>? models, string? selected)
@@ -200,7 +216,7 @@ public partial class AgentConfigurationView : UserControl
 
     private void TxtVertexProject_TextChanged(object sender, TextChangedEventArgs e)
     {
-        if (!_isSyncing && _settings != null) _settings.VertexAi.ProjectId = TxtVertexProject.Text.Trim();
+        if (!_isSyncing && _settings != null) _settings.VertexAi.ProjectId = DpapiHelper.Encrypt(TxtVertexProject.Text.Trim());
     }
 
     private void TxtVertexLocation_TextChanged(object sender, TextChangedEventArgs e)
@@ -210,7 +226,9 @@ public partial class AgentConfigurationView : UserControl
 
     private void TxtAiStudioKey_PasswordChanged(object sender, RoutedEventArgs e)
     {
-        if (!_isSyncing && _settings != null) _settings.AiStudio.ApiKey = TxtAiStudioKey.Password;
+        if (_isSyncing || _settings == null) return;
+        _settings.AiStudio.ApiKey = DpapiHelper.Encrypt(TxtAiStudioKey.Password);
+        TxtAiStudioKeyHint.Text = string.IsNullOrEmpty(TxtAiStudioKey.Password) ? "Not set" : "New key entered - click Save";
     }
 
     private void TxtEnterpriseEndpoint_TextChanged(object sender, TextChangedEventArgs e)
@@ -220,17 +238,23 @@ public partial class AgentConfigurationView : UserControl
 
     private void TxtEnterpriseKey_PasswordChanged(object sender, RoutedEventArgs e)
     {
-        if (!_isSyncing && _settings != null) _settings.EnterpriseAi.ApiKey = TxtEnterpriseKey.Password;
+        if (_isSyncing || _settings == null) return;
+        _settings.EnterpriseAi.ApiKey = DpapiHelper.Encrypt(TxtEnterpriseKey.Password);
+        TxtEnterpriseKeyHint.Text = string.IsNullOrEmpty(TxtEnterpriseKey.Password) ? "Not set" : "New key entered - click Save";
     }
 
     private void TxtChatGPTKey_PasswordChanged(object sender, RoutedEventArgs e)
     {
-        if (!_isSyncing && _settings != null) _settings.ChatGPT.ApiKey = TxtChatGPTKey.Password;
+        if (_isSyncing || _settings == null) return;
+        _settings.ChatGPT.ApiKey = DpapiHelper.Encrypt(TxtChatGPTKey.Password);
+        TxtChatGPTKeyHint.Text = string.IsNullOrEmpty(TxtChatGPTKey.Password) ? "Not set" : "New key entered - click Save";
     }
 
     private void TxtClaudeKey_PasswordChanged(object sender, RoutedEventArgs e)
     {
-        if (!_isSyncing && _settings != null) _settings.Claude.ApiKey = TxtClaudeKey.Password;
+        if (_isSyncing || _settings == null) return;
+        _settings.Claude.ApiKey = DpapiHelper.Encrypt(TxtClaudeKey.Password);
+        TxtClaudeKeyHint.Text = string.IsNullOrEmpty(TxtClaudeKey.Password) ? "Not set" : "New key entered - click Save";
     }
 
     private void BtnSaveConfig_Click(object sender, RoutedEventArgs e)

@@ -25,6 +25,10 @@ public partial class MainWindow : Window
     private List<Particle> _particles = new List<Particle>();
     private bool _isAnimationRunning = false;
     private double _creditsY = 0;
+    private Point? _lastMouseTrailPos = null;
+    private const double MouseTrailSpawnDistance = 30; // px the mouse must travel before another trail firework spawns
+    private DateTime _lastMouseTrailSpawnTime = DateTime.MinValue;
+    private static readonly TimeSpan MouseTrailMinInterval = TimeSpan.FromMilliseconds(120); // caps trail fireworks to ~8/sec so a long drag doesn't pile up particles and lag
 
     public MainWindow()
     {
@@ -58,7 +62,9 @@ public partial class MainWindow : Window
             EasterEggOverlay.Visibility = Visibility.Visible;
             _particles.Clear();
             FireworksCanvas.Children.Clear();
-            
+            _lastMouseTrailPos = null;
+            _lastMouseTrailSpawnTime = DateTime.MinValue;
+
             // Center the credits text horizontally and position it below the screen edge
             Canvas.SetLeft(CreditsStack, (this.ActualWidth - CreditsStack.Width) / 2);
             _creditsY = this.ActualHeight;
@@ -150,6 +156,32 @@ public partial class MainWindow : Window
                     MaxAge = _rand.Next(40, 80)
                 });
             }
+        }
+
+        // Trailing fireworks off the mouse cursor while the show is running - reuses
+        // SpawnFirework/Particle exactly as-is, just gated on distance moved so a fast
+        // mouse trails more fireworks and a still mouse spawns none.
+        private void EasterEggOverlay_MouseMove(object sender, MouseEventArgs e)
+        {
+            if (!_isAnimationRunning) return;
+
+            var now = DateTime.UtcNow;
+            if (now - _lastMouseTrailSpawnTime < MouseTrailMinInterval)
+                return; // rate cap - a long/fast drag can't spawn faster than this regardless of distance covered
+
+            Point pos = e.GetPosition(FireworksCanvas);
+
+            if (_lastMouseTrailPos.HasValue)
+            {
+                double dx = pos.X - _lastMouseTrailPos.Value.X;
+                double dy = pos.Y - _lastMouseTrailPos.Value.Y;
+                if ((dx * dx + dy * dy) < MouseTrailSpawnDistance * MouseTrailSpawnDistance)
+                    return;
+            }
+
+            _lastMouseTrailPos = pos;
+            _lastMouseTrailSpawnTime = now;
+            SpawnFirework(pos.X, pos.Y);
         }
 
         private void CloseEasterEgg_Click(object sender, RoutedEventArgs e)

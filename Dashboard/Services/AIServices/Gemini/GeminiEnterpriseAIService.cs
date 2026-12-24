@@ -1,6 +1,7 @@
 using System.Net.Http;
 using System.Text.Json;
 using Dashboard.Models.Settings;
+using Dashboard.Services.Configuration;
 
 namespace Dashboard.Services.AIServices.Gemini;
 
@@ -12,7 +13,7 @@ public sealed class GeminiEnterpriseAIService : BaseGeminiAIService
     public GeminiEnterpriseAIService(AgentSettings settings)
         : base(settings.EnterpriseAi.SelectedModel?.Trim() ?? "gemini-2.5-pro")
     {
-        _apiKey = settings.EnterpriseAi.ApiKey?.Trim() ?? string.Empty;
+        _apiKey = DpapiHelper.DecryptOrLegacy(settings.EnterpriseAi.ApiKey ?? string.Empty).Trim();
         _endpoint = settings.EnterpriseAi.Endpoint?.Trim() ?? string.Empty;
     }
 
