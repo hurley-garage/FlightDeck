@@ -59,6 +59,7 @@ public partial class MainWindow : Window
 
         private void StartEasterEgg()
         {
+            ResetCreditsToBottom();
             EasterEggOverlay.Visibility = Visibility.Visible;
             _particles.Clear();
             FireworksCanvas.Children.Clear();
@@ -226,6 +227,27 @@ public partial class MainWindow : Window
             {
                 vm.RemoveWorkspace(workspace);
             }
+        }
+
+        private void CreditsCanvas_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            CenterCreditsHorizontal();
+        }
+
+        private void CenterCreditsHorizontal()
+        {
+            if (CreditsCanvas.ActualWidth <= 0) return;
+
+            double width = CreditsStack.ActualWidth > 0 ? CreditsStack.ActualWidth : CreditsStack.Width;
+            double left = Math.Max(0, (CreditsCanvas.ActualWidth - width) / 2.0);
+            Canvas.SetLeft(CreditsStack, left);
+        }
+
+        private void ResetCreditsToBottom()
+        {
+            CenterCreditsHorizontal();
+            double startTop = CreditsCanvas.ActualHeight > 0 ? CreditsCanvas.ActualHeight : 600;
+            Canvas.SetTop(CreditsStack, startTop);
         }
  //   }
 
