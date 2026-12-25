@@ -1,0 +1,9 @@
+﻿{
+    "run":  "run_002",
+    "verdict":  "PENDING",
+    "tester":  "Spock2",
+    "autoscripts_enabled":  false,
+    "job_id":  "SDLC-002",
+    "phase":  "ready_for_manual_contract_check",
+    "worker":  "TARS2"
+}

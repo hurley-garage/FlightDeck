@@ -1,0 +1,12 @@
+﻿{
+    "scope_rule":  "Inspect only the workspace pause/active toggle. Do NOT modify C# or XAML files. Return root cause, minimal proposed diff, and verification check.",
+    "allow_handoff_on_end":  false,
+    "target_files":  [
+                         "Dashboard/ViewModels/WorkspaceViewModel.cs",
+                         "Dashboard/Views/MainWindow.xaml"
+                     ],
+    "target":  "Inspect the Workspace IsPaused/Active toggle in Dashboard/ViewModels/WorkspaceViewModel.cs (and MainWindow.xaml binding if needed), especially resuming from Paused to Active firing BootAgent().",
+    "job_id":  "SDLC-002",
+    "mode":  "single_bug_fix",
+    "stop_condition":  "Return verdict/proposal with explicit terminal status and STOP. No trailing [COMMAND] or follow-up prompt."
+}
