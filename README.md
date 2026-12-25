@@ -4,7 +4,7 @@ A metadata-driven, multi-agent Command Deck built in .NET.
 
 This isn't a finished product or a SaaS pitch—it's a working lab for orchestrating AI specialists across workspaces, inspecting where they fail, and iterating on the process in the open. It's released as-is to see if humans, AI, or future contributors want to give it legs.
 
-**Part of Hurley Garage:** [Visit the FlightDeck page](https://gleeful-frangipane-5af2a5.netlify.app/) for the broader project story, architecture overview, and live-project context. This repository is the hands-on source, setup, and demonstration area.
+**Part of Hurley Garage:** [Visit the FlightDeck page](https://hurley-garage.netlify.app/) for the broader project story, architecture overview, and live-project context. This repository is the hands-on source, setup, and demonstration area.
 
 ## What FlightDeck Is
 
@@ -179,7 +179,7 @@ These checks cover the configuration and controls documented above; provider-spe
 
 FlightDeck is one part of the Hurley Garage body of work. The website provides the wider context and project story; this repository is where you can inspect the code, configure the application, and run the included workflows.
 
-* [Hurley Garage — FlightDeck overview and architecture](https://gleeful-frangipane-5af2a5.netlify.app/)
+* [Hurley Garage — FlightDeck overview and architecture](https://hurley-garage.netlify.app/)
 * [FlightDeck source repository](https://github.com/hurley-garage/FlightDeck)
 
 ## Status
