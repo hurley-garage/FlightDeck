@@ -1,14 +1,14 @@
-# FlightDeck
+# HurleyRaptorAI
 
 A metadata-driven, multi-agent Command Deck built in .NET.
 
 This isn't a finished product or a SaaS pitch—it's a working lab for orchestrating AI specialists across workspaces, inspecting where they fail, and iterating on the process in the open. It's released as-is to see if humans, AI, or future contributors want to give it legs.
 
-**Part of Hurley Garage:** [Visit the FlightDeck page](https://gleeful-frangipane-5af2a5.netlify.app/) for the broader project story, architecture overview, and live-project context. This repository is the hands-on source, setup, and demonstration area.
+**Part of Hurley Garage:** [Visit the HurleyRaptorAI page](https://hurley-garage.netlify.app/) for the broader project story, architecture overview, and live-project context. This repository is the hands-on source, setup, and demonstration area.
 
-## What FlightDeck Is
+## What HurleyRaptorAI Is
 
-FlightDeck separates human interaction from machine collaboration.
+HurleyRaptorAI separates human interaction from machine collaboration.
 
 Each AI specialist operates through its own human-facing workspace. An independent, metadata-driven backchannel lets agents communicate, coordinate, share findings, and collaborate directly. The goal is to keep people in control of the work without making the human interface the communication bottleneck.
 
@@ -24,7 +24,7 @@ The central idea is that agents can collaborate through a shared, inspectable pr
 
 ### Specialists Are Configurable
 
-The names and role labels shown in the FlightDeck architecture illustration—such as Scotty (Manager), TARS (Builder), Spock (Tester), and Christian Wolff (Forensic Auditor)—are examples of specialist assignments, not a claim that those responsibilities are permanently hardcoded. Specialists can be configured for the work at hand, including their provider, API credentials, and model.
+The names and role labels shown in the HurleyRaptorAI architecture illustration—such as Scotty (Manager), TARS (Builder), Spock (Tester), and Christian Wolff (Forensic Auditor)—are examples of specialist assignments, not a claim that those responsibilities are permanently hardcoded. Specialists can be configured for the work at hand, including their provider, API credentials, and model.
 
 The included `BookReview` and `LPFastFix` workspaces are concrete examples of configured specialist groups. Their names and assignments are starting configurations that can be adapted.
 
@@ -72,8 +72,8 @@ The diagram is conceptual: the actual agents, provider options, workflow instruc
 1. **Clone the repository:**
 
    ```powershell
-   git clone https://github.com/hurley-garage/FlightDeck.git
-   cd FlightDeck
+   git clone https://github.com/hurley-garage/HurleyRaptorAI.git
+   cd HurleyRaptorAI
    ```
 
 2. **Create your local config:**
@@ -106,7 +106,7 @@ These are example configurations. Each specialist has its own provider, API-key,
 
 ## Running the Included Demos
 
-FlightDeck ships with the two preconfigured workspaces described above. To run a demo, configure the specialists, activate the agents you intend to use, and activate the workspace.
+HurleyRaptorAI ships with the two preconfigured workspaces described above. To run a demo, configure the specialists, activate the agents you intend to use, and activate the workspace.
 
 ### Step 1: Configure API Keys & Providers for Each Specialist
 
@@ -138,7 +138,7 @@ FlightDeck ships with the two preconfigured workspaces described above. To run a
 
 ### Step 4: Create the Required Book Input Files
 
-From the `FlightDeck` repository root, run the setup script to create `Brain\Book\03_Chapters` and the four placeholder Markdown files. The script is safe to rerun; it skips files that already exist.
+From the `HurleyRaptorAI` repository root, run the setup script to create `Brain\Book\03_Chapters` and the four placeholder Markdown files. The script is safe to rerun; it skips files that already exist.
 
 ```powershell
 .\setup-demo-book.ps1
@@ -177,10 +177,10 @@ These checks cover the configuration and controls documented above; provider-spe
 
 ## Project Context
 
-FlightDeck is one part of the Hurley Garage body of work. The website provides the wider context and project story; this repository is where you can inspect the code, configure the application, and run the included workflows.
+HurleyRaptorAI is one part of the Hurley Garage body of work. The website provides the wider context and project story; this repository is where you can inspect the code, configure the application, and run the included workflows.
 
-* [Hurley Garage — FlightDeck overview and architecture](https://gleeful-frangipane-5af2a5.netlify.app/)
-* [FlightDeck source repository](https://github.com/hurley-garage/FlightDeck)
+* [Hurley Garage — HurleyRaptorAI overview and architecture](https://hurley-garage.netlify.app/)
+* [HurleyRaptorAI source repository](https://github.com/hurley-garage/HurleyRaptorAI)
 
 ## Status
 
