@@ -7,6 +7,16 @@
         Background="{StaticResource SurfaceDarker}">
 
     <Window.Resources>
+        <Style x:Key="EasterEggTriggerStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#6B7280"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="ToolTip" Value="Do not click. Definitely no fireworks or credits in here."/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="#FBBF24"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
         <Style x:Key="PauseToggleStyle" TargetType="ToggleButton">
             <Setter Property="Height" Value="28"/>
             <Setter Property="Padding" Value="10,0"/>
@@ -163,21 +173,23 @@
     </Grid>
 
 
-
     <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-        <TextBlock Text="Welcome to Your Dashboard" FontSize="24" Margin="10"  MouseDown="EasterEgg_MouseDown" />
-        <!-- This is your hidden Easter Egg trigger (e.g., your app logo or a hidden block) -->
-        <!-- <Border Background="Transparent" Width="50" Height="50" MouseDown="EasterEgg_MouseDown" ToolTip="Nothing to see here..."/> -->
+        <TextBlock Text="Welcome to Your Dashboard"
+                FontSize="24"
+                Margin="10"
+                Style="{StaticResource EasterEggTriggerStyle}"
+                MouseDown="EasterEgg_MouseDown" />
     </StackPanel>
+
 
     <!-- EASTER EGG OVERLAY (Hidden by default) -->
     <Grid x:Name="EasterEggOverlay" Background="#F0000000" Visibility="Collapsed">
         <!-- Canvas for Fireworks Particle System -->
-        <Canvas x:Name="FireworksCanvas" Background="Transparent" /> <!-- RenderOptions.EdgeMode="Aliased" IsHitTestVisible="False" /> -->
+        <Canvas x:Name="FireworksCanvas" Background="Transparent" IsHitTestVisible="False" />
         
         <!-- Canvas for Rolling Credits -->
-        <Canvas x:Name="CreditsCanvas" Background="Transparent" ClipToBounds="True">
-            <StackPanel x:Name="CreditsStack" Width="400" Canvas.Left="200" Canvas.Top="600">
+        <Canvas x:Name="CreditsCanvas" Background="Transparent" ClipToBounds="True" IsHitTestVisible="False" SizeChanged="CreditsCanvas_SizeChanged">
+            <StackPanel x:Name="CreditsStack" Width="400" Canvas.Top="600" IsHitTestVisible="False">
                 <TextBlock Text="SPECIAL CREDITS" FontSize="36" FontWeight="Bold" Foreground="Gold" HorizontalAlignment="Center" Margin="0,0,0,50"/>
                 
                 <TextBlock Text="Lab Rat in Chief" FontSize="18" Foreground="Gray" HorizontalAlignment="Center"/>
@@ -203,21 +215,19 @@
             </StackPanel>
         </Canvas>
 
-        <!-- Close Button -->
-        <!-- <Button Content="Exit" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="20" Background="#33FFFFFF" Foreground="White" BorderBrush="White" Click="CloseEasterEgg_Click"/> -->
-        <Button Content="Exit Show" 
-                HorizontalAlignment="Right" 
-                VerticalAlignment="Top" 
-                Margin="30" 
+        <Button Content="Exit Show"
+                Panel.ZIndex="10"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Margin="30"
                 Padding="15,8"
                 FontSize="14"
                 FontWeight="Bold"
-                Background="#CCFF3333" 
-                Foreground="White" 
-                BorderBrush="White" 
+                Background="#CCFF3333"
+                Foreground="White"
+                BorderBrush="White"
                 Cursor="Hand"
-                Click="CloseEasterEgg_Click"/>
-
+                Click="CloseEasterEgg_Click"/>                
     </Grid>
 </Grid>
 </Window>
