@@ -4,6 +4,11 @@ HurleyRaptorAI is already being used to explore and develop its own workflows. T
 
 **RLH:** The designated human reviewer and approving authority for gated changes.
 
+## Live Multi-Agent Collaboration
+
+![Live Multi-Agent Collaboration — Workflow & Handoffs](images/live-multi-agent-collaboration.jpg)
+*Observed handoff sequence shown with configurable example roles (Scotty3 → TARS3 ⇄ Spock3 → ChristianWolff3 → Scotty3 → WAITING_FOR_RLH_TEST). `queue.json` and `status_report.md` integration is wired and awaiting runtime verification. The job organizes collaboration; it does not define its limits.*
+
 ## Active Lanes & Current Status
 
 | Lane | Agents | Current Status | Brain / Output Path |

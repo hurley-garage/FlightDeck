@@ -5,6 +5,11 @@ HurleyRaptorAI is structured to separate human interaction from machine-to-machi
 ![HurleyRaptorAI System Architecture](images/raptor-system-architecture.jpg)
 *Conceptual architecture diagram. Current implementation status, evidence boundaries, and run receipts are tracked below.*
 
+## Live Multi-Agent Collaboration
+
+![Live Multi-Agent Collaboration — Workflow & Handoffs](images/live-multi-agent-collaboration.jpg)
+*Observed handoff sequence shown with configurable example roles (Scotty3 → TARS3 ⇄ Spock3 → ChristianWolff3 → Scotty3 → WAITING_FOR_RLH_TEST). `queue.json` and `status_report.md` integration is wired and awaiting runtime verification. The job organizes collaboration; it does not define its limits.*
+
 ## Evidence & Maturity Categories
 
 Across the documentation, significant capabilities use six practical labels to distinguish what exists today from what is evolving or planned:

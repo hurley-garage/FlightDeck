@@ -13,6 +13,18 @@ Raptor is not LP itself. It is one environment in which LP is being developed, e
 ![Living Process — Heart, Brain & Nervous System](images/living-process-heart-brain-nervous-system.jpg)
 *Conceptual diagram of the Living Process framework. Good Stewardship guides the whole system; KISS is a practical enabler; software mechanisms are implementation examples, not requirements.*
 
+## Collaborative Environment
+
+![Living Process — Collaborative Environment](images/living-process-collaborative-environment.jpg)
+*Conceptual environment diagram. Collaboration is open-ended and multidirectional; Raptor is one concrete implementation example rather than the boundary of the Living Process. Good Stewardship and KISS operate as evolving guiding principles within the mesh.*
+
+## Learning How to Learn
+
+![Learning How to Learn — The Living Process in Practice](images/learning-how-to-learn.jpg)
+*Conceptual framework for recognizing discoveries about learning itself and evolving the means through which we learn. Good Stewardship and KISS operate inside the fallout ring; active exploration today is distinguished from certified runtime capabilities.*
+
+> We are not just building tools that help us learn; we are exploring how learning builds better means of learning.
+
 ## Heart, Brain, and Nervous System (Human-Inspired Model)
 
 In LP, Heart, Brain, and Nervous System are conceptual lenses borrowed from human collaborationâ€”not a claim that Raptor is split into three independent software modules:
