@@ -10,6 +10,9 @@ LP is not a chatbot, a particular AI model, or a single application. It brings p
 
 Raptor is not LP itself. It is one environment in which LP is being developed, explored, and put to work, alongside other developing concepts such as TruthEngine and Simulator.
 
+![Living Process — Heart, Brain & Nervous System](images/living-process-heart-brain-nervous-system.jpg)
+*Conceptual diagram of the Living Process framework. Good Stewardship guides the whole system; KISS is a practical enabler; software mechanisms are implementation examples, not requirements.*
+
 ## Heart, Brain, and Nervous System (Human-Inspired Model)
 
 In LP, Heart, Brain, and Nervous System are conceptual lenses borrowed from human collaborationâ€”not a claim that Raptor is split into three independent software modules:
