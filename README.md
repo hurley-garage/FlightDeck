@@ -48,36 +48,8 @@ Role labels such as Scotty (Manager), TARS (Builder/Reviewer), Spock (Tester/Val
 
 ## Architecture at a Glance
 
-```text
-                 HUMAN CONTROL PLANE
-              (Chat Windows & Workspaces)
-                           |
-          Steer Work / Attach Files / Control Pauses
-                           |
-                           v
-      +------------------------------------------------+
-      |             BACKCHANNEL (Raw IO Bus)            |
-      |  Routing | Workflow State | Pause Controls | Logs
-      +--------------------+---------------------------+
-                           |
-            +--------------+--------------+
-            |              |              |
-            v              v              v
-        Specialist     Specialist     Specialist
-          Agent          Agent          Agent
-            \              |              /
-             +-------------+-------------+
-                           |
-                           v
-                  MULTI-PROVIDER RAILS
-               (Configured per specialist)
-                           |
-                           v
-                WORKSPACE & FILE OUTPUTS
-              (Markdown, Code, State, Logs)
-```
-
-The diagram is conceptual: actual agents, provider options, workflow instructions, and outputs depend on workspace configuration and the current implementation.
+![HurleyRaptorAI System Architecture](docs/images/raptor-system-architecture.jpg)
+*Conceptual architecture diagram. See [docs/architecture.md](docs/architecture.md) for current implementation status and receipts.*
 
 ## Prerequisites
 

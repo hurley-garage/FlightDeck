@@ -2,6 +2,9 @@
 
 HurleyRaptorAI is structured to separate human interaction from machine-to-machine coordination while keeping both inspectable.
 
+![HurleyRaptorAI System Architecture](images/raptor-system-architecture.jpg)
+*Conceptual architecture diagram. Current implementation status, evidence boundaries, and run receipts are tracked below.*
+
 ## Evidence & Maturity Categories
 
 Across the documentation, significant capabilities use six practical labels to distinguish what exists today from what is evolving or planned:
