@@ -1,0 +1,72 @@
+﻿{
+  "protocol": "vertex-agent-backchannel-v1",
+  "workflow": "LPFastFix_Pipeline",
+  "state_machine": {
+    "INIT": [
+      {
+        "command": "stage_artifact",
+        "routeto": "TARS2",
+        "payload": { "path": "Jobs/Job_LPFastFix_Reviewer.json" }
+      },
+      {
+        "command": "do_job",
+        "routeto": "TARS2",
+        "jobSheet": "Job_LPFastFix_Reviewer.json",
+        "tag": "INIT",
+        "payload": {
+          "return_tag": "STEP_1_REVIEW",
+          "manager_sheet": "Job_LPFastFix_Manager.json"
+        }
+      }
+    ],
+    "STEP_1_REVIEW": [
+      {
+        "command": "stage_artifact",
+        "routeto": "Spock2",
+        "payload": { "path": "Jobs/Job_LPFastFix_Validator.json" }
+      },
+      {
+        "command": "do_job",
+        "routeto": "Spock2",
+        "jobSheet": "Job_LPFastFix_Validator.json",
+        "tag": "INIT",
+        "payload": {
+          "return_tag": "STEP_2_VALIDATION",
+          "manager_sheet": "Job_LPFastFix_Manager.json"
+        }
+      }
+    ],
+    "STEP_2_VALIDATION": [
+      {
+        "command": "stage_artifact",
+        "routeto": "ChristianWolff3",
+        "payload": { "path": "Jobs/Job_LPFastFix_Auditor.json" }
+      },
+      {
+        "command": "do_job",
+        "routeto": "ChristianWolff3",
+        "jobSheet": "Job_LPFastFix_Auditor.json",
+        "tag": "INIT",
+        "payload": {
+          "return_tag": "STEP_3_AUDIT",
+          "manager_sheet": "Job_LPFastFix_Manager.json"
+        }
+      }
+    ],
+    "STEP_3_AUDIT": [
+      {
+        "command": "chat_request",
+        "payload": {
+          "message": "All LPFastFix pipeline stages are complete. Summarize Review, Observation, Validation, Audit, and any WAITING_FOR_RLH_TEST hold in Scotty2_Completion.md.",
+          "attachments": [
+            { "path": "Lesson/Lesson_LPFastFix_Pipeline.md" },
+            { "path": "Brain/LPFastFix_Pipeline/runs/fastfix_demo_001/TARS2_Review.md" },
+            { "path": "Brain/LPFastFix_Pipeline/runs/fastfix_demo_001/TARS2_Observation.md" },
+            { "path": "Brain/LPFastFix_Pipeline/runs/fastfix_demo_001/Spock2_Validation.md" },
+            { "path": "Brain/LPFastFix_Pipeline/runs/fastfix_demo_001/ChristianWolff3_Audit.md" }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+﻿[
+  {
+    "command": "stage_artifact",
+    "routeto": "Scotty2",
+    "payload": { "path": "Jobs/Job_LPFastFix_Manager.json" }
+  },
+  {
+    "command": "do_job",
+    "routeto": "Scotty2",
+    "jobSheet": "Job_LPFastFix_Manager.json",
+    "tag": "INIT"
+  }
+]

@@ -1,0 +1,21 @@
+﻿{
+  "protocol": "vertex-agent-backchannel-v1",
+  "workflow": "SDLC_LPFastFix",
+  "role": "Validator",
+  "state_machine": {
+    "INIT": [
+      {
+        "command": "chat_request",
+        "payload": {
+          "message": "You are the SDLC/LPFastFix Validator (Spock3). Review TARS3_Review.md and TARS3_Observation.md for scope, races, exceptions, and fail-closed boundary compliance. Write Spock3_Validation.md (PASS/FAIL/WAITING_FOR_RLH_TEST), then hand off with STEP_2_VALIDATION.",
+          "attachments": [
+            { "path": "Lesson/Lesson_SDLC_Pipeline.md" },
+            { "path": "Brain/SDLC_Pipeline/runs/sdlc_demo_001/TARS3_Review.md" },
+            { "path": "Brain/SDLC_Pipeline/runs/sdlc_demo_001/TARS3_Observation.md" }
+          ]
+        }
+      }
+    ]
+  }
+}
+
