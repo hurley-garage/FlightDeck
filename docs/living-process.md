@@ -27,11 +27,11 @@ Raptor is not LP itself. It is one environment in which LP is being developed, e
 
 ## Heart, Brain, and Nervous System (Human-Inspired Model)
 
-In LP, Heart, Brain, and Nervous System are conceptual lenses borrowed from human collaborationâ€”not a claim that Raptor is split into three independent software modules:
+In LP, Heart, Brain, and Nervous System are conceptual lenses borrowed from human collaboration—not a claim that Raptor is split into three independent software modules:
 
-- **Heart (Human Purpose & Judgment â€” In Use):** People direct priorities, provide context, exercise judgment, and approve consequential decisions.
-- **Brain (Memory & State â€” In Use, Planned / In Progress):** Persistent artifacts under `Brain/` accumulate run history, reviews, validations, and audits. Lane-level `queue.json` and `status_report.md` files provide a foundation for tracking work across stops. Manager-owned runtime tracking, cross-lane reconciliation, and reliable restart/resume remain under active development and verification.
-- **Nervous System (Backchannel â€” Exists, Observed):** The backchannel provides communication and coordination pathways through which specialists exchange work and record workflow activity. Particular routing and workflow progression behaviors have been observed; comprehensive synchronization and recovery behavior are not yet established.
+- **Heart (Human Purpose & Judgment — In Use):** People direct priorities, provide context, exercise judgment, and approve consequential decisions.
+- **Brain (Memory & State — In Use, Planned / In Progress):** Persistent artifacts under `Brain/` accumulate run history, reviews, validations, and audits. Lane-level `queue.json` and `status_report.md` files provide a foundation for tracking work across stops. Manager-owned runtime tracking, cross-lane reconciliation, and reliable restart/resume remain under active development and verification.
+- **Nervous System (Backchannel — Exists, Observed):** The backchannel provides communication and coordination pathways through which specialists exchange work and record workflow activity. Particular routing and workflow progression behaviors have been observed; comprehensive synchronization and recovery behavior are not yet established.
 
 ## Good Stewardship
 
@@ -41,7 +41,7 @@ At any given point, decisions and actions should represent our best good-faith e
 
 - **Act in good faith.** Make the best reasonable attempt with what is available. Be honest about uncertainty, limitations, and assumptions.
 - **Use resources responsibly.** Avoid wasting human attention, agent effort, compute, time, and accumulated knowledge.
-- **Keep humans meaningfully involved.** People should direct priorities, provide judgment, approve consequential decisions, and contribute where their participation adds valueâ€”not become manual coordinators of the machinery.
+- **Keep humans meaningfully involved.** People should direct priorities, provide judgment, approve consequential decisions, and contribute where their participation adds value—not become manual coordinators of the machinery.
 - **Learn from outcomes.** Preserve useful knowledge, examine failures, recognize what worked, and adapt.
 - **Respect context.** Evaluate decisions in light of what was known and possible when decisions were made. New knowledge or changed circumstances may justify a different decision.
 - **Continuously improve.** Reassess the approach as capabilities, resources, understanding, and needs evolve.
@@ -50,7 +50,7 @@ At any given point, decisions and actions should represent our best good-faith e
 
 ## KISS Fallout & Open Adoption
 
-In practice, we keep new mechanisms minimal (KISS) and let real runs expose what actually needs to evolveâ€”rather than building heavy machinery up front.
+In practice, we keep new mechanisms minimal (KISS) and let real runs expose what actually needs to evolve—rather than building heavy machinery up front.
 
 - **Designed to Support:** Feeding friction (including rail improvements or workflow gaps) back through the LP lanes so the system helps improve itself under human direction.
 - **Unknown / Emerging:** How people outside Hurley Garage will adapt LP, `Brain/`, queues, and stewardship norms to their own projects and domains.

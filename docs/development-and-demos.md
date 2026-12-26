@@ -13,21 +13,21 @@ HurleyRaptorAI is already being used to explore and develop its own workflows. T
 
 | Lane | Agents | Current Status | Brain / Output Path |
 |---|---|---|---|
-| BookReview | TARS, Spock, Scotty, ChristianWolff | Exists / In Use â€” Demo workflow using book inputs prepared for the workflow. | `Brain/Book/` |
-| SDLC (Generic) | Scotty3, TARS3, Spock3, ChristianWolff3 | Observed / In Use â€” First-draft pipeline ran end to end (`sdlc_demo_001` / `IDEA-001`). Queue and status-report files exist and are referenced by the SDLC job and lesson instructions; Manager-owned runtime updates remain to be verified. | `Brain/SDLC_Pipeline/` |
-| LPFastFix (Urgent Bugs) | Scotty2, TARS2, Spock2 (audit performed locally by Scotty2 in the cited run) | Observed / In Use â€” First-draft pipeline ran end to end (`fastfix_demo_001` / `SDLC-002`). Queue/status parity is Planned / In Progress. | `Brain/LPFastFix_Pipeline/` |
-| HurleyRaptorAISDLC (App Dogfooding) | Dedicated 4-series agents (to be created) | Planned / In Progress â€” Intended to separate Raptor-specific development history from the generic SDLC sandbox so cloners can try generic SDLC without colliding with app development. | `Brain/RaptorSDLC_Pipeline/` (planned) |
+| BookReview | TARS, Spock, Scotty, ChristianWolff | Exists / In Use — Demo workflow using book inputs prepared for the workflow. | `Brain/Book/` |
+| SDLC (Generic) | Scotty3, TARS3, Spock3, ChristianWolff3 | Observed / In Use — First-draft pipeline ran end to end (`sdlc_demo_001` / `IDEA-001`). Queue and status-report files exist and are referenced by the SDLC job and lesson instructions; Manager-owned runtime updates remain to be verified. | `Brain/SDLC_Pipeline/` |
+| LPFastFix (Urgent Bugs) | Scotty2, TARS2, Spock2 (audit performed locally by Scotty2 in the cited run) | Observed / In Use — First-draft pipeline ran end to end (`fastfix_demo_001` / `SDLC-002`). Queue/status parity is Planned / In Progress. | `Brain/LPFastFix_Pipeline/` |
+| HurleyRaptorAISDLC (App Dogfooding) | Dedicated 4-series agents (to be created) | Planned / In Progress — Intended to separate Raptor-specific development history from the generic SDLC sandbox so cloners can try generic SDLC without colliding with app development. | `Brain/RaptorSDLC_Pipeline/` (planned) |
 
 ## Observed Run Highlights
 
-- **SDLC (`sdlc_demo_001` / `IDEA-001` â€” Observed):** A single pass (Scotty3 â†’ TARS3 â†’ Spock3 â†’ ChristianWolff3 â†’ Scotty3) completed with `[APPEND_TO]: "<filename>"` saves on the first attempt, zero `[ATTACH_WARN]` warnings, and no C#/XAML edits reported in the run artifacts while the workflow was held at `WAITING_FOR_RLH_TEST`. The absence of reported edits is not an independent repository-level verification.
-- **LPFastFix (`fastfix_demo_001` / `SDLC-002` â€” Observed):** A first-draft pass targeted `Dashboard/ViewModels/WorkspaceViewModel.cs` (`IsPaused` -> `BootAgent`) and produced artifacts named `TARS2_Review.md`, `TARS2_Observation.md`, `Spock2_Validation.md`, `ChristianWolff3_Audit.md`, and `Scotty2_Completion.md`, holding at `WAITING_FOR_RLH_TEST`. The audit step executed locally inside Scotty2 rather than routing out to a separate ChristianWolff3 session. Repository-level parity for the cited run artifacts should still be confirmed directly on disk.
+- **SDLC (`sdlc_demo_001` / `IDEA-001` — Observed):** A single pass (Scotty3 → TARS3 → Spock3 → ChristianWolff3 → Scotty3) completed with `[APPEND_TO]: "<filename>"` saves on the first attempt, zero `[ATTACH_WARN]` warnings, and no C#/XAML edits reported in the run artifacts while the workflow was held at `WAITING_FOR_RLH_TEST`. The absence of reported edits is not an independent repository-level verification.
+- **LPFastFix (`fastfix_demo_001` / `SDLC-002` — Observed):** A first-draft pass targeted `Dashboard/ViewModels/WorkspaceViewModel.cs` (`IsPaused` -> `BootAgent`) and produced artifacts named `TARS2_Review.md`, `TARS2_Observation.md`, `Spock2_Validation.md`, `ChristianWolff3_Audit.md`, and `Scotty2_Completion.md`, holding at `WAITING_FOR_RLH_TEST`. The audit step executed locally inside Scotty2 rather than routing out to a separate ChristianWolff3 session. Repository-level parity for the cited run artifacts should still be confirmed directly on disk.
 - **Emergent Collaboration (Observed, Unknown / Emerging):** Across earlier demo runs, we observed TARS and Spock carrying out build, test, feedback, revision, and retesting cycles, plus agents coordinating across chats beyond rigid scripts (including game-board work). These are observed examples, not guaranteed outcomes.
 
 ## Fail-Closed Governance vs. Demonstrated Enforcement
 
 - **Configured Gate (Exists, In Use):** Pipeline lessons and job sheets specify `allow_self_modify: false` and require human approval (`WAITING_FOR_RLH_TEST`) before C# or XAML edits.
-- **Independently Verified Enforcement (Planned / In Progress):** In the cited `sdlc_demo_001` and `fastfix_demo_001` runs, agents reported no C#/XAML edits in their artifacts. Independent verificationâ€”such as a repository `git diff`, file hashes, or build/test logsâ€”has not yet been recorded as part of the automated audit receipt.
+- **Independently Verified Enforcement (Planned / In Progress):** In the cited `sdlc_demo_001` and `fastfix_demo_001` runs, agents reported no C#/XAML edits in their artifacts. Independent verification—such as a repository `git diff`, file hashes, or build/test logs—has not yet been recorded as part of the automated audit receipt.
 
 ## Queue Files vs. Manager-Owned Tracking & Restart/Resume
 
@@ -36,7 +36,7 @@ HurleyRaptorAI is already being used to explore and develop its own workflows. T
 
 ## Documentation Impact Review (SDLC Requirement)
 
-Every change should trigger a quick documentation impact reviewâ€”not forced README churn, just an explicit check recorded with the change.
+Every change should trigger a quick documentation impact review—not forced README churn, just an explicit check recorded with the change.
 
 | Change Type | Documentation Responsibility |
 |---|---|

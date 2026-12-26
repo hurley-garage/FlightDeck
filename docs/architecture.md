@@ -40,11 +40,11 @@ The command is part of the backchannel command vocabulary. Logs have also record
 
 ### Routing (Exists, Observed)
 
-Forwarding `stage_artifact` and `do_job` commands between specialists has been observed in SDLC runs (Scotty3 â†’ TARS3 â†’ Spock3 â†’ ChristianWolff3 â†’ Scotty3). In LPFastFix (`fastfix_demo_001`), where no dedicated `ChristianWolff2.json` config existed, the audit step executed locally inside Scotty2 (appending `ChristianWolff3_Audit.md`) rather than routing out to a separate ChristianWolff3 session. Preserving that distinction helps diagnose roster/config routing behavior.
+Forwarding `stage_artifact` and `do_job` commands between specialists has been observed in SDLC runs (Scotty3 → TARS3 → Spock3 → ChristianWolff3 → Scotty3). In LPFastFix (`fastfix_demo_001`), where no dedicated `ChristianWolff2.json` config existed, the audit step executed locally inside Scotty2 (appending `ChristianWolff3_Audit.md`) rather than routing out to a separate ChristianWolff3 session. Preserving that distinction helps diagnose roster/config routing behavior.
 
 ### Workflow state progression (Exists, Observed)
 
-Advancing job state through `INIT` â†’ `STEP_1_REVIEW` â†’ `STEP_2_VALIDATION` â†’ `STEP_3_AUDIT` has been observed in single-pass logs. This demonstrates workflow progression in those runs; it does not by itself establish robust cross-agent state synchronization or behavior across mid-run crashes, out-of-order returns, and restarts.
+Advancing job state through `INIT` → `STEP_1_REVIEW` → `STEP_2_VALIDATION` → `STEP_3_AUDIT` has been observed in single-pass logs. This demonstrates workflow progression in those runs; it does not by itself establish robust cross-agent state synchronization or behavior across mid-run crashes, out-of-order returns, and restarts.
 
 ### Pause controls (Exists, In Use)
 

@@ -38,9 +38,9 @@ dotnet run
 
 **Evidence status:** Exists in `Dashboard\appsettings.example.json`, `Dashboard\WorkspaceConfigs\`, and `Dashboard\AgentConfigs\`. All listed workspaces and their individual agents start Paused so nothing runs before you configure and activate them.
 
-- **BookReview** â€” Multi-agent book-review workflow with TARS, Spock, Scotty, and ChristianWolff.
-- **LPFastFix** â€” Living-process / fast-fix workflow with TARS2, Spock2, and Scotty2.
-- **SDLC** â€” Generic ideas/changes SDLC workflow with Scotty3, TARS3, Spock3, and ChristianWolff3.
+- **BookReview** — Multi-agent book-review workflow with TARS, Spock, Scotty, and ChristianWolff.
+- **LPFastFix** — Living-process / fast-fix workflow with TARS2, Spock2, and Scotty2.
+- **SDLC** — Generic ideas/changes SDLC workflow with Scotty3, TARS3, Spock3, and ChristianWolff3.
 
 Each specialist has its own provider and model settings. Configure credentials as required by the selected provider.
 
@@ -89,19 +89,19 @@ The `Jobs\` folder contains handoff files for different workflows, including the
 
 1. Select your target workspace (BookReview, LPFastFix, or SDLC) and click the workspace-level **Paused** button in the top-right bar to switch it to **Active**.
 2. Select the Manager specialist (Scotty, Scotty2, or Scotty3).
-3. Open **â–² Backchannel Monitor** at the bottom of the Command Deck.
+3. Open **▲ Backchannel Monitor** at the bottom of the Command Deck.
 4. Click the **+** button in the bottom input bar, attach the appropriate handoff file from the `Jobs\` folder, and click **Send** to start the demo.
 5. Watch the Backchannel Monitor as the Manager processes the handoff and specialists exchange work. Outputs and state files are written according to the workflow and agent configuration.
 
 ## Quick Controls
 
-- **Gear Icon** â€” Opens the specialist's Provider, API key, and Model settings.
-- **Paused / Active (specialist)** â€” Yellow Paused holds that agent; green Active allows it to run.
-- **Paused / Active (workspace)** â€” Controls whether the workspace can process work.
-- **+ (Input Bar)** â€” Attach files to your prompt.
-- **Stop** â€” Interrupts the current active turn.
-- **Clear** â€” Clears the current specialist's window without deleting the workspace.
-- **Backchannel Monitor** â€” Expands the raw activity feed beneath the Command Deck.
+- **Gear Icon** — Opens the specialist's Provider, API key, and Model settings.
+- **Paused / Active (specialist)** — Yellow Paused holds that agent; green Active allows it to run.
+- **Paused / Active (workspace)** — Controls whether the workspace can process work.
+- **+ (Input Bar)** — Attach files to your prompt.
+- **Stop** — Interrupts the current active turn.
+- **Clear** — Clears the current specialist's window without deleting the workspace.
+- **Backchannel Monitor** — Expands the raw activity feed beneath the Command Deck.
 
 ## Troubleshooting Notes
 
