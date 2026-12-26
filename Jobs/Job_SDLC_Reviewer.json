@@ -1,0 +1,20 @@
+﻿{
+  "protocol": "vertex-agent-backchannel-v1",
+  "workflow": "SDLC_LPFastFix",
+  "role": "Reviewer",
+  "state_machine": {
+    "INIT": [
+      {
+        "command": "chat_request",
+        "payload": {
+          "message": "You are the SDLC/LPFastFix Reviewer (TARS3). Attached: Lesson_SDLC_Pipeline.md and the run seed. Do NOT edit C# or XAML files. Write TARS3_Review.md and TARS3_Observation.md (one action per turn), then hand off with STEP_1_REVIEW.",
+          "attachments": [
+            { "path": "Lesson/Lesson_SDLC_Pipeline.md" },
+            { "path": "Brain/SDLC_Pipeline/runs/sdlc_demo_001/idea_seed.json" }
+          ]
+        }
+      }
+    ]
+  }
+}
+

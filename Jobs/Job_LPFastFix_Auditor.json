@@ -1,0 +1,21 @@
+﻿{
+  "protocol": "vertex-agent-backchannel-v1",
+  "workflow": "LPFastFix",
+  "role": "Auditor",
+  "state_machine": {
+    "INIT": [
+      {
+        "command": "chat_request",
+        "payload": {
+          "message": "You are the LPFastFix Auditor (ChristianWolff3). Independently verify review/observation counts, path drift, and that zero unapproved code edits occurred. Write ChristianWolff3_Audit.md, then hand off with STEP_3_AUDIT.",
+          "attachments": [
+            { "path": "Lesson/Lesson_LPFastFix_Pipeline.md" },
+            { "path": "Brain/LPFastFix_Pipeline/runs/fastfix_demo_001/TARS2_Review.md" },
+            { "path": "Brain/LPFastFix_Pipeline/runs/fastfix_demo_001/TARS2_Observation.md" },
+            { "path": "Brain/LPFastFix_Pipeline/runs/fastfix_demo_001/Spock2_Validation.md" }
+          ]
+        }
+      }
+    ]
+  }
+}

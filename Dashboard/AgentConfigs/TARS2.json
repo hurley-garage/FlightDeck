@@ -4,11 +4,11 @@
     "Designation": "AI-7",
     "Focus": "Builder",
     "CurrentArtifact": "",
-    "ActiveDirectory": "Brain/Experiments/EXP_CuriosityRemains_Book/EXP_CuriosityRemains_Book_STEP_1_Review"
+    "ActiveDirectory": "Brain/LPFastFix_Pipeline/runs/fastfix_demo_001"
   },
-  "ServiceProvider": "Gemini",
+  "ActiveAIServiceProvider": "ChatGPT",
   "ActiveStorageProvider": "Local",
-  "ActiveProvider": "VertexAi",
+  "IsPaused": false,
   "VertexAi": {
     "ProjectId": "",
     "Location": "us-central1",
@@ -22,15 +22,14 @@
       "gemini-1.5-pro"
     ]
   },
-  "Enterprise": {
-    "Endpoint": "",
+  "EnterpriseAi": {
+    "Endpoint": "https://aiplatform.googleapis.com/v1",
     "ApiKey": "",
     "SelectedModel": "gemini-2.5-pro",
     "Models": [
       "gemini-2.5-pro",
       "gemini-2.5-flash",
-      "gemini-2.0-flash",
-      "gemini-1.5-pro"
+      "gemini-2.0-flash"
     ]
   },
   "AiStudio": {
@@ -47,7 +46,7 @@
     ]
   },
   "ChatGPT": {
-    "ApiKey": "",
+    "ApiKey": "AQAAANCMnd8BFdERjHoAwE/Cl\u002BsBAAAAfxwz\u002BaOyA0KnlHjApKFc7QAAAAACAAAAAAAQZgAAAAEAACAAAAC9vXEkDPwzqS4rThS793noqEK0xsxFW4P4QnFcd30vcgAAAAAOgAAAAAIAACAAAABGp9VOuqNrXpi\u002BL6ZUybDgqcQQIkXXSuBwfMRlzdlhwLAAAACs60GqI8C/dcBUQZS5Sv13HDUQKOSh9NQsJNHdoCU86Wx3YxI0P5Pp90Cnzl1IBzDjbEHDgleP2mXa3VQA\u002Bc6mY35vL1HkfLJG\u002BGcs5YXIhyWYAH900Dui5eTwL\u002BhFTDf/74UGgrC3vj29jGKzouY2Zn1XzM/oPWKl0CDFPwkwgYX4yWs3YejT3MqRtOEZJl7XTgFjW9JFq\u002B7ttnIwbmg0/51LJ\u002BmR4JtiD4velmRqe0AAAACS7fenAcR3l/zuamh0DYTixW48Pwf5Rz8YlpAnZaJrwvbVHKode04pXO7KUEx295GB\u002BiMQGcm3lwT3qiXgufYl",
     "SelectedModel": "gpt-5.6-luna",
     "Models": [
       "gpt-5.6-luna",

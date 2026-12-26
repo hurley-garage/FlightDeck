@@ -1,0 +1,13 @@
+﻿[
+  {
+    "command": "stage_artifact",
+    "routeto": "Scotty3",
+    "payload": { "path": "Jobs/Job_SDLC_Manager.json" }
+  },
+  {
+    "command": "do_job",
+    "routeto": "Scotty3",
+    "jobSheet": "Job_SDLC_Manager.json",
+    "tag": "INIT"
+  }
+]
