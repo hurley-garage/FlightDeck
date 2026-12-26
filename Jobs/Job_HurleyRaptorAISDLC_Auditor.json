@@ -1,0 +1,21 @@
+{
+  "protocol": "vertex-agent-backchannel-v1",
+  "workflow": "HurleyRaptorAISDLC",
+  "role": "Auditor",
+  "state_machine": {
+    "INIT": [
+      {
+        "command": "chat_request",
+        "payload": {
+          "message": "You are the HurleyRaptorAISDLC Auditor (ChristianWolff4). Independently verify review/observation counts, path drift, and that zero unapproved code edits occurred. Write ChristianWolff4_Audit.md, then hand off with STEP_3_AUDIT.",
+          "attachments": [
+            { "path": "Lesson/Lesson_HurleyRaptorAISDLC_Pipeline.md" },
+            { "path": "Brain/HurleyRaptorAISDLC_Pipeline/runs/sdlc_live_001/TARS4_Review.md" },
+            { "path": "Brain/HurleyRaptorAISDLC_Pipeline/runs/sdlc_live_001/TARS4_Observation.md" },
+            { "path": "Brain/HurleyRaptorAISDLC_Pipeline/runs/sdlc_live_001/Spock4_Validation.md" }
+          ]
+        }
+      }
+    ]
+  }
+}

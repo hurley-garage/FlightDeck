@@ -1,0 +1,19 @@
+{
+  "protocol": "vertex-agent-backchannel-v1",
+  "workflow": "HurleyRaptorAISDLC",
+  "role": "Reviewer",
+  "state_machine": {
+    "INIT": [
+      {
+        "command": "chat_request",
+        "payload": {
+          "message": "You are the HurleyRaptorAISDLC Reviewer (TARS4). Attached: Lesson_HurleyRaptorAISDLC_Pipeline.md and idea_seed.json. Do NOT edit C# or XAML files. Write TARS4_Review.md and TARS4_Observation.md (one action per turn), then hand off with STEP_1_REVIEW.",
+          "attachments": [
+            { "path": "Lesson/Lesson_HurleyRaptorAISDLC_Pipeline.md" },
+            { "path": "Brain/HurleyRaptorAISDLC_Pipeline/runs/sdlc_live_001/idea_seed.json" }
+          ]
+        }
+      }
+    ]
+  }
+}

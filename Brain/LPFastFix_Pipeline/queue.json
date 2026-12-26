@@ -1,0 +1,76 @@
+{
+    "lane":  "LPFastFix",
+    "updated_at":  "2026-12-26",
+    "items":  [
+                  {
+                      "id":  "BUG-001",
+                      "priority":  "P1",
+                      "status":  "READY_FOR_STAGE_1",
+                      "source":  "human",
+                      "target_lane":  "LPFastFix",
+                      "run_dir":  "Brain/LPFastFix_Pipeline/runs/fastfix_live_001",
+                      "summary":  "Pause-related bug seed copied from fastfix_demo_001/bug_seed.json",
+                      "next_action":  "Hold for integration review before baseline LPFastFix pass"
+                  },
+                  {
+                      "id":  "Q-013",
+                      "priority":  "P1",
+                      "status":  "PROPOSED_NEXT",
+                      "source":  "human",
+                      "target_lane":  "LPFastFix",
+                      "run_dir":  "Brain/LPFastFix_Pipeline/runs/fastfix_live_001",
+                      "summary":  "Persistent queue state and progress tracking",
+                      "next_action":  "Human-proposed next work item; review scope before execution"
+                  },
+                  {
+                      "id":  "Q-002",
+                      "priority":  "P2",
+                      "status":  "BACKLOG",
+                      "source":  "human",
+                      "target_lane":  "LPFastFix",
+                      "run_dir":  "Brain/LPFastFix_Pipeline/runs/fastfix_live_001",
+                      "summary":  "Restart/resume continuity",
+                      "next_action":  "Capture resume state and handoff guarantees without changing routing"
+                  },
+                  {
+                      "id":  "Q-003",
+                      "priority":  "P2",
+                      "status":  "BACKLOG",
+                      "source":  "human",
+                      "target_lane":  "LPFastFix",
+                      "run_dir":  "Brain/LPFastFix_Pipeline/runs/fastfix_live_001",
+                      "summary":  "Duplicate artifact prevention",
+                      "next_action":  "Define idempotent artifact/append checks for pipeline runs"
+                  },
+                  {
+                      "id":  "Q-014",
+                      "priority":  "P2",
+                      "status":  "BACKLOG",
+                      "source":  "human",
+                      "target_lane":  "LPFastFix",
+                      "run_dir":  "Brain/LPFastFix_Pipeline/runs/fastfix_live_001",
+                      "summary":  "Human startup authorization gate",
+                      "next_action":  "Require explicit human approval before live/code-mutating runs"
+                  },
+                  {
+                      "id":  "Q-015",
+                      "priority":  "P2",
+                      "status":  "BACKLOG",
+                      "source":  "human",
+                      "target_lane":  "LPFastFix",
+                      "run_dir":  "Brain/LPFastFix_Pipeline/runs/fastfix_live_001",
+                      "summary":  "Status-report reconciliation",
+                      "next_action":  "Keep queue.json and status_report.md aligned after runs"
+                  },
+                  {
+                      "id":  "Q-008",
+                      "priority":  "P3",
+                      "status":  "BACKLOG",
+                      "source":  "human",
+                      "target_lane":  "LPFastFix",
+                      "run_dir":  "Brain/LPFastFix_Pipeline/runs/fastfix_live_001",
+                      "summary":  "Conversational queue contribution via Manager",
+                      "next_action":  "Currently lacking convenient English prompt-to-queue intake; target UX is asking the Manager in English to add work and report back"
+                  }
+              ]
+}

@@ -1,0 +1,13 @@
+[
+  {
+    "command": "stage_artifact",
+    "routeto": "Scotty4",
+    "payload": { "path": "Jobs/Job_HurleyRaptorAISDLC_Manager.json" }
+  },
+  {
+    "command": "do_job",
+    "routeto": "Scotty4",
+    "jobSheet": "Job_HurleyRaptorAISDLC_Manager.json",
+    "tag": "INIT"
+  }
+]

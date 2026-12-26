@@ -1,0 +1,20 @@
+{
+  "protocol": "vertex-agent-backchannel-v1",
+  "workflow": "HurleyRaptorAISDLC",
+  "role": "Validator",
+  "state_machine": {
+    "INIT": [
+      {
+        "command": "chat_request",
+        "payload": {
+          "message": "You are the HurleyRaptorAISDLC Validator (Spock4). Review TARS4_Review.md and TARS4_Observation.md for scope, races, exceptions, and fail-closed boundary compliance. Write Spock4_Validation.md (PASS/FAIL/WAITING_FOR_RLH_TEST), then hand off with STEP_2_VALIDATION.",
+          "attachments": [
+            { "path": "Lesson/Lesson_HurleyRaptorAISDLC_Pipeline.md" },
+            { "path": "Brain/HurleyRaptorAISDLC_Pipeline/runs/sdlc_live_001/TARS4_Review.md" },
+            { "path": "Brain/HurleyRaptorAISDLC_Pipeline/runs/sdlc_live_001/TARS4_Observation.md" }
+          ]
+        }
+      }
+    ]
+  }
+}

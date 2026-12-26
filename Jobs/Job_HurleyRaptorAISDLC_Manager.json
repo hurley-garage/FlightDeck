@@ -1,0 +1,74 @@
+{
+  "protocol": "vertex-agent-backchannel-v1",
+  "workflow": "HurleyRaptorAISDLC_Pipeline",
+  "state_machine": {
+    "INIT": [
+      {
+        "command": "stage_artifact",
+        "routeto": "TARS4",
+        "payload": { "path": "Jobs/Job_HurleyRaptorAISDLC_Reviewer.json" }
+      },
+      {
+        "command": "do_job",
+        "routeto": "TARS4",
+        "jobSheet": "Job_HurleyRaptorAISDLC_Reviewer.json",
+        "tag": "INIT",
+        "payload": {
+          "return_tag": "STEP_1_REVIEW",
+          "manager_sheet": "Job_HurleyRaptorAISDLC_Manager.json"
+        }
+      }
+    ],
+    "STEP_1_REVIEW": [
+      {
+        "command": "stage_artifact",
+        "routeto": "Spock4",
+        "payload": { "path": "Jobs/Job_HurleyRaptorAISDLC_Validator.json" }
+      },
+      {
+        "command": "do_job",
+        "routeto": "Spock4",
+        "jobSheet": "Job_HurleyRaptorAISDLC_Validator.json",
+        "tag": "INIT",
+        "payload": {
+          "return_tag": "STEP_2_VALIDATION",
+          "manager_sheet": "Job_HurleyRaptorAISDLC_Manager.json"
+        }
+      }
+    ],
+    "STEP_2_VALIDATION": [
+      {
+        "command": "stage_artifact",
+        "routeto": "ChristianWolff4",
+        "payload": { "path": "Jobs/Job_HurleyRaptorAISDLC_Auditor.json" }
+      },
+      {
+        "command": "do_job",
+        "routeto": "ChristianWolff4",
+        "jobSheet": "Job_HurleyRaptorAISDLC_Auditor.json",
+        "tag": "INIT",
+        "payload": {
+          "return_tag": "STEP_3_AUDIT",
+          "manager_sheet": "Job_HurleyRaptorAISDLC_Manager.json"
+        }
+      }
+    ],
+    "STEP_3_AUDIT": [
+      {
+        "command": "chat_request",
+        "payload": {
+          "message": "All pipeline stages are complete. Review the attached artifacts plus queue.json and status_report.md. Summarize Review, Observation, Validation, Audit, any WAITING_FOR_RLH_TEST hold, and the current queue/next-action table in Scotty4_Completion.md.",
+          "attachments": [
+            { "path": "Lesson/Lesson_HurleyRaptorAISDLC_Pipeline.md" },
+            { "path": "Brain/HurleyRaptorAISDLC_Pipeline/runs/sdlc_live_001/TARS4_Review.md" },
+            { "path": "Brain/HurleyRaptorAISDLC_Pipeline/runs/sdlc_live_001/TARS4_Observation.md" },
+            { "path": "Brain/HurleyRaptorAISDLC_Pipeline/runs/sdlc_live_001/Spock4_Validation.md" },
+            { "path": "Brain/HurleyRaptorAISDLC_Pipeline/runs/sdlc_live_001/ChristianWolff4_Audit.md" },
+            { "path": "Brain/HurleyRaptorAISDLC_Pipeline/queue.json" },
+            { "path": "Brain/HurleyRaptorAISDLC_Pipeline/status_report.md" }
+          ]
+        }
+      }
+    ]
+  }
+}

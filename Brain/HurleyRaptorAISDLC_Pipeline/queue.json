@@ -1,0 +1,26 @@
+{
+    "lane":  "HurleyRaptorAISDLC",
+    "updated_at":  "2026-12-26",
+    "items":  [
+                  {
+                      "id":  "IDEA-001",
+                      "priority":  "P1",
+                      "status":  "READY_FOR_STAGE_1",
+                      "source":  "human",
+                      "target_lane":  "HurleyRaptorAISDLC",
+                      "run_dir":  "Brain/HurleyRaptorAISDLC_Pipeline/runs/sdlc_live_001",
+                      "summary":  "Add run_id tag to status bar display",
+                      "next_action":  "Run baseline HurleyRaptorAISDLC pass (TARS4 -\u003e Spock4 -\u003e ChristianWolff4 -\u003e Scotty4)"
+                  },
+                  {
+                      "id":  "Q-012",
+                      "priority":  "P3",
+                      "status":  "DEFERRED",
+                      "source":  "human",
+                      "target_lane":  "HurleyRaptorAISDLC",
+                      "run_dir":  "",
+                      "summary":  "Investigate workspace-specific agent role mapping and ActiveDirectory overrides",
+                      "next_action":  "Deferred backlog item; no implementation during standup"
+                  }
+              ]
+}

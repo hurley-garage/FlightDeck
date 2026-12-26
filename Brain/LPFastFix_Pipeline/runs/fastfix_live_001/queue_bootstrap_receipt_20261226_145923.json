@@ -1,0 +1,19 @@
+{
+    "timestamp_local":  "2026-12-26 14:59:23 -05:00",
+    "target_queue":  "Brain/LPFastFix_Pipeline/queue.json",
+    "seed_file":  "Brain/LPFastFix_Pipeline/runs/fastfix_live_001/bug_seed.json",
+    "seed_exists":  true,
+    "added_ids":  [
+                      "Q-013",
+                      "Q-002",
+                      "Q-003",
+                      "Q-014",
+                      "Q-015",
+                      "Q-008"
+                  ],
+    "skipped_existing":  [
+
+                         ],
+    "raptor_sdlc_touched":  false,
+    "feature_code_implemented":  false
+}

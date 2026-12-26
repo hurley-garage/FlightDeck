@@ -1,4 +1,4 @@
-﻿{
+{
   "protocol": "vertex-agent-backchannel-v1",
   "workflow": "LPFastFix",
   "role": "Reviewer",
@@ -7,10 +7,10 @@
       {
         "command": "chat_request",
         "payload": {
-          "message": "You are the LPFastFix Reviewer (TARS2). Attached: Lesson_LPFastFix_Pipeline.md and bug_seed.json. Do NOT edit C# or XAML files. Write TARS2_Review.md and TARS2_Observation.md (one action per turn), then hand off with STEP_1_REVIEW.",
+          "message": "You are the LPFastFix Reviewer (TARS2). Attached: Lesson_LPFastFix_Pipeline.md and Brain/LPFastFix_Pipeline/queue.json. Do NOT edit C# or XAML files. Write TARS2_Review.md and TARS2_Observation.md (one action per turn), then hand off with STEP_1_REVIEW. Review only the work item marked PROPOSED_NEXT.",
           "attachments": [
             { "path": "Lesson/Lesson_LPFastFix_Pipeline.md" },
-            { "path": "Brain/LPFastFix_Pipeline/runs/fastfix_demo_001/bug_seed.json" }
+            { "path": "Brain/LPFastFix_Pipeline/queue.json" }
           ]
         }
       }

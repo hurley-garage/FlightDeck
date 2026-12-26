@@ -57,13 +57,15 @@
       {
         "command": "chat_request",
         "payload": {
-          "message": "All LPFastFix pipeline stages are complete. Summarize Review, Observation, Validation, Audit, and any WAITING_FOR_RLH_TEST hold in Scotty2_Completion.md.",
+          "message": "All LPFastFix pipeline stages are complete. Review the attached artifacts plus queue.json and status_report.md. Summarize Review, Observation, Validation, Audit, any WAITING_FOR_RLH_TEST hold, and the current queue/next-action table in Scotty2_Completion.md.",
           "attachments": [
             { "path": "Lesson/Lesson_LPFastFix_Pipeline.md" },
-            { "path": "Brain/LPFastFix_Pipeline/runs/fastfix_demo_001/TARS2_Review.md" },
-            { "path": "Brain/LPFastFix_Pipeline/runs/fastfix_demo_001/TARS2_Observation.md" },
-            { "path": "Brain/LPFastFix_Pipeline/runs/fastfix_demo_001/Spock2_Validation.md" },
-            { "path": "Brain/LPFastFix_Pipeline/runs/fastfix_demo_001/ChristianWolff3_Audit.md" }
+            { "path": "Brain/LPFastFix_Pipeline/runs/fastfix_live_001/TARS2_Review.md" },
+            { "path": "Brain/LPFastFix_Pipeline/runs/fastfix_live_001/TARS2_Observation.md" },
+            { "path": "Brain/LPFastFix_Pipeline/runs/fastfix_live_001/Spock2_Validation.md" },
+            { "path": "Brain/LPFastFix_Pipeline/runs/fastfix_live_001/ChristianWolff3_Audit.md" },
+            { "path": "Brain/LPFastFix_Pipeline/queue.json" },
+            { "path": "Brain/LPFastFix_Pipeline/status_report.md" }
           ]
         }
       }
