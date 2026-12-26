@@ -33,4 +33,9 @@ Shared protocol for side-by-side SDLC (ideas/changes) and LPFastFix (urgent bugs
   `[COMMAND]{"command":"do_job","routeto":"Scotty3","jobSheet":"Job_SDLC_Manager.json","tag":"STEP_3_AUDIT"}[/COMMAND]`
 - Scotty3 (after Completion): stop, no further hand-off.
 
-
+## Queue & Status Report (Manager Only)
+- Persistent queue: `Brain/SDLC_Pipeline/queue.json`
+- Living status report: `Brain/SDLC_Pipeline/status_report.md`
+- Only `Scotty3` updates queue status or writes `status_report.md`.
+- On `STEP_3_AUDIT` completion (or when waiting on human/RLH input), `Scotty3` must include the current queue summary and exact next action in `Scotty3_Completion.md` and `status_report.md`.
+- If an item belongs in `LPFastFix`, flag it under **Cross-Lane Escalations** in `status_report.md` (do not edit `LPFastFix` files from the `SDLC` lane).

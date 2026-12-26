@@ -1,73 +1,94 @@
 ﻿{
-  "protocol": "vertex-agent-backchannel-v1",
-  "workflow": "SDLC_LPFastFix_Pipeline",
-  "state_machine": {
-    "INIT": [
-      {
-        "command": "stage_artifact",
-        "routeto": "TARS3",
-        "payload": { "path": "Jobs/Job_SDLC_Reviewer.json" }
-      },
-      {
-        "command": "do_job",
-        "routeto": "TARS3",
-        "jobSheet": "Job_SDLC_Reviewer.json",
-        "tag": "INIT",
-        "payload": {
-          "return_tag": "STEP_1_REVIEW",
-          "manager_sheet": "Job_SDLC_Manager.json"
-        }
-      }
-    ],
-    "STEP_1_REVIEW": [
-      {
-        "command": "stage_artifact",
-        "routeto": "Spock3",
-        "payload": { "path": "Jobs/Job_SDLC_Validator.json" }
-      },
-      {
-        "command": "do_job",
-        "routeto": "Spock3",
-        "jobSheet": "Job_SDLC_Validator.json",
-        "tag": "INIT",
-        "payload": {
-          "return_tag": "STEP_2_VALIDATION",
-          "manager_sheet": "Job_SDLC_Manager.json"
-        }
-      }
-    ],
-    "STEP_2_VALIDATION": [
-      {
-        "command": "stage_artifact",
-        "routeto": "ChristianWolff3",
-        "payload": { "path": "Jobs/Job_SDLC_Auditor.json" }
-      },
-      {
-        "command": "do_job",
-        "routeto": "ChristianWolff3",
-        "jobSheet": "Job_SDLC_Auditor.json",
-        "tag": "INIT",
-        "payload": {
-          "return_tag": "STEP_3_AUDIT",
-          "manager_sheet": "Job_SDLC_Manager.json"
-        }
-      }
-    ],
-    "STEP_3_AUDIT": [
-      {
-        "command": "chat_request",
-        "payload": {
-          "message": "All pipeline stages are complete. Summarize Review, Observation, Validation, Audit, and any WAITING_FOR_RLH_TEST hold in Scotty3_Completion.md.",
-          "attachments": [
-            { "path": "Lesson/Lesson_SDLC_Pipeline.md" },
-            { "path": "Brain/SDLC_Pipeline/runs/sdlc_demo_001/TARS3_Review.md" },
-            { "path": "Brain/SDLC_Pipeline/runs/sdlc_demo_001/TARS3_Observation.md" },
-            { "path": "Brain/SDLC_Pipeline/runs/sdlc_demo_001/Spock3_Validation.md" },
-            { "path": "Brain/SDLC_Pipeline/runs/sdlc_demo_001/ChristianWolff3_Audit.md" }
-          ]
-        }
-      }
-    ]
-  }
+    "protocol":  "vertex-agent-backchannel-v1",
+    "workflow":  "SDLC_LPFastFix_Pipeline",
+    "state_machine":  {
+                          "INIT":  [
+                                       {
+                                           "command":  "stage_artifact",
+                                           "routeto":  "TARS3",
+                                           "payload":  {
+                                                           "path":  "Jobs/Job_SDLC_Reviewer.json"
+                                                       }
+                                       },
+                                       {
+                                           "command":  "do_job",
+                                           "routeto":  "TARS3",
+                                           "jobSheet":  "Job_SDLC_Reviewer.json",
+                                           "tag":  "INIT",
+                                           "payload":  {
+                                                           "return_tag":  "STEP_1_REVIEW",
+                                                           "manager_sheet":  "Job_SDLC_Manager.json"
+                                                       }
+                                       }
+                                   ],
+                          "STEP_1_REVIEW":  [
+                                                {
+                                                    "command":  "stage_artifact",
+                                                    "routeto":  "Spock3",
+                                                    "payload":  {
+                                                                    "path":  "Jobs/Job_SDLC_Validator.json"
+                                                                }
+                                                },
+                                                {
+                                                    "command":  "do_job",
+                                                    "routeto":  "Spock3",
+                                                    "jobSheet":  "Job_SDLC_Validator.json",
+                                                    "tag":  "INIT",
+                                                    "payload":  {
+                                                                    "return_tag":  "STEP_2_VALIDATION",
+                                                                    "manager_sheet":  "Job_SDLC_Manager.json"
+                                                                }
+                                                }
+                                            ],
+                          "STEP_2_VALIDATION":  [
+                                                    {
+                                                        "command":  "stage_artifact",
+                                                        "routeto":  "ChristianWolff3",
+                                                        "payload":  {
+                                                                        "path":  "Jobs/Job_SDLC_Auditor.json"
+                                                                    }
+                                                    },
+                                                    {
+                                                        "command":  "do_job",
+                                                        "routeto":  "ChristianWolff3",
+                                                        "jobSheet":  "Job_SDLC_Auditor.json",
+                                                        "tag":  "INIT",
+                                                        "payload":  {
+                                                                        "return_tag":  "STEP_3_AUDIT",
+                                                                        "manager_sheet":  "Job_SDLC_Manager.json"
+                                                                    }
+                                                    }
+                                                ],
+                          "STEP_3_AUDIT":  [
+                                               {
+                                                   "command":  "chat_request",
+                                                   "payload":  {
+                                                                   "message":  "All pipeline stages are complete. Review the attached artifacts plus queue.json and status_report.md. Summarize Review, Observation, Validation, Audit, any WAITING_FOR_RLH_TEST hold, and the current queue/next-action table in Scotty3_Completion.md.",
+                                                                   "attachments":  [
+                                                                                       {
+                                                                                           "path":  "Lesson/Lesson_SDLC_Pipeline.md"
+                                                                                       },
+                                                                                       {
+                                                                                           "path":  "Brain/SDLC_Pipeline/runs/sdlc_demo_001/TARS3_Review.md"
+                                                                                       },
+                                                                                       {
+                                                                                           "path":  "Brain/SDLC_Pipeline/runs/sdlc_demo_001/TARS3_Observation.md"
+                                                                                       },
+                                                                                       {
+                                                                                           "path":  "Brain/SDLC_Pipeline/runs/sdlc_demo_001/Spock3_Validation.md"
+                                                                                       },
+                                                                                       {
+                                                                                           "path":  "Brain/SDLC_Pipeline/runs/sdlc_demo_001/ChristianWolff3_Audit.md"
+                                                                                       },
+                                                                                       {
+                                                                                           "path":  "Brain/SDLC_Pipeline/queue.json"
+                                                                                       },
+                                                                                       {
+                                                                                           "path":  "Brain/SDLC_Pipeline/status_report.md"
+                                                                                       }
+                                                                                   ]
+                                                               }
+                                               }
+                                           ]
+                      }
 }
-
